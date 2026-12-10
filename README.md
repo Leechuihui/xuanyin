@@ -14,6 +14,18 @@ A native iOS music & video app for traditional Chinese culture — Taoist chant,
   <img src="docs/screenshots/settings.png" width="200" alt="Settings">
 </p>
 
+## 下载 / Download
+
+| 平台 / Platform | 安装包 / Installer | 说明 / Notes |
+|---|---|---|
+| **iOS** | [XUANYIN-1.0.ipa](https://github.com/Leechuihui/xuanyin/releases/download/v1.0/XUANYIN-1.0.ipa) | 原生 SwiftUI 应用，需侧载 / Native SwiftUI app, sideload required |
+| **Android** | [XUANYIN-1.0.apk](https://github.com/Leechuihui/xuanyin/releases/download/v1.0/XUANYIN-1.0.apk) | 预览版 / Preview build |
+
+全部版本见 [Releases](https://github.com/Leechuihui/xuanyin/releases)。See all builds in [Releases](https://github.com/Leechuihui/xuanyin/releases).
+
+**iOS 安装 / iOS install** — 使用 [AltStore](https://altstore.io/) 或 [Sideloadly](https://sideloadly.io/) 侧载，然后在「设置 → 通用 → VPN与设备管理」中信任证书。个人证书有效期 7 天。
+Sideload with [AltStore](https://altstore.io/) or [Sideloadly](https://sideloadly.io/), then trust the certificate in **Settings → General → VPN & Device Management**. Personal certificates expire after 7 days.
+
 ---
 
 ## English
