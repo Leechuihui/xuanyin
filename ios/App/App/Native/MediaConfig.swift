@@ -21,12 +21,10 @@ enum MediaConfig {
 
     /// Base URL without a trailing slash, e.g. `https://media.example.com`.
     static var base: String {
-        let raw: String
-        if let stored = UserDefaults.standard.string(forKey: key) {
-            raw = stored
-        } else {
-            raw = bundledDefault
-        }
+        // An empty stored value (e.g. saved from a blank field) must fall back
+        // to the bundled default rather than disabling playback.
+        let stored = UserDefaults.standard.string(forKey: key) ?? ""
+        let raw = stored.isEmpty ? bundledDefault : stored
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return "" }
         return trimmed.hasSuffix("/") ? String(trimmed.dropLast()) : trimmed
