@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+ios/App/Pods/
+
+# Build output
+dist/
+build/
+ios/App/build/
+android/build/
+android/app/build/
+android/.gradle/
+
+# Signing material — never commit
+keystore/
+*.jks
+*.keystore
+android/keystore.properties
+android/local.properties
+*.mobileprovision
+*.p12
+*.cer
+
+# Xcode user state
+xcuserdata/
+*.xcuserstate
+DerivedData/
+
+# macOS
+.DS_Store

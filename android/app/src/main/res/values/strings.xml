@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">玄音台</string>
+    <string name="title_activity_main">玄音台</string>
+    <string name="package_name">com.bgcbuilding.xuanyin</string>
+    <string name="custom_url_scheme">com.bgcbuilding.xuanyin</string>
+</resources>

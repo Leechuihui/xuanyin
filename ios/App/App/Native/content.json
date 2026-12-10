@@ -1,0 +1,2502 @@
+{
+ "site": {
+  "name": "玄音台",
+  "latin": "XUANYIN",
+  "tagline": "听得见的文化 · 道乐 · 梵音 · 民乐 · 命理讲堂"
+ },
+ "categories": [
+  {
+   "id": "music",
+   "name": "音乐",
+   "glyph": "乐",
+   "desc": "古筝、古琴、二胡与民乐；另含流行情歌、经典老歌、治愈、影视、西洋与宗教音乐"
+  },
+  {
+   "id": "taoism",
+   "name": "道教",
+   "glyph": "道",
+   "desc": "道乐、早晚功课与科仪记录"
+  },
+  {
+   "id": "buddhism",
+   "name": "佛教",
+   "glyph": "禅",
+   "desc": "梵呗、诵经与禅修引导"
+  },
+  {
+   "id": "bazi",
+   "name": "八字命理",
+   "glyph": "命",
+   "desc": "子平基础、十神与大运流年"
+  }
+ ],
+ "channels": [
+  {
+   "id": "shanjian",
+   "name": "山间乐集",
+   "handle": "@shanjian.music",
+   "category": "music",
+   "glyph": "乐",
+   "subscribers": 128600,
+   "videoCount": 6,
+   "joined": "2021-04-12",
+   "description": "在山间收录中国乐器与自然的声音。古琴、古筝、尺八、箫与雨声、风声、流水声的现场录音，适合静心、阅读与入睡。"
+  },
+  {
+   "id": "music-pop",
+   "name": "流行情歌",
+   "handle": "@xy.music.pop",
+   "category": "music",
+   "glyph": "乐",
+   "subscribers": 0,
+   "videoCount": 34,
+   "joined": "2026-12-02",
+   "description": "本站自有素材·流行情歌与现代华语歌曲。涵盖流行抒情、R&B 改编、网络热歌等，适合日常听歌与心情切换。视频托管于本站存储桶，支持拖动进度与倍速。"
+  },
+  {
+   "id": "music-classic",
+   "name": "经典老歌",
+   "handle": "@xy.music.classic",
+   "category": "music",
+   "glyph": "乐",
+   "subscribers": 0,
+   "videoCount": 8,
+   "joined": "2026-12-02",
+   "description": "本站自有素材·华语经典老歌与脍炙人口的金曲。适合怀旧与温故知新。视频托管于本站存储桶，支持拖动进度与倍速。"
+  },
+  {
+   "id": "music-healing",
+   "name": "治愈助眠",
+   "handle": "@xy.music.healing",
+   "category": "music",
+   "glyph": "乐",
+   "subscribers": 0,
+   "videoCount": 1,
+   "joined": "2026-12-02",
+   "description": "本站自有素材·温柔治愈系音乐，适合放松、冥想与助眠。视频托管于本站存储桶，支持拖动进度与倍速。"
+  },
+  {
+   "id": "music-ost",
+   "name": "影视原声",
+   "handle": "@xy.music.ost",
+   "category": "music",
+   "glyph": "乐",
+   "subscribers": 0,
+   "videoCount": 1,
+   "joined": "2026-12-02",
+   "description": "本站自有素材·影视剧配乐与主题曲。视频托管于本站存储桶，支持拖动进度与倍速。"
+  },
+  {
+   "id": "music-western",
+   "name": "西洋歌曲",
+   "handle": "@xy.music.western",
+   "category": "music",
+   "glyph": "乐",
+   "subscribers": 0,
+   "videoCount": 1,
+   "joined": "2026-12-02",
+   "description": "本站自有素材·欧美流行歌曲。视频托管于本站存储桶，支持拖动进度与倍速。"
+  },
+  {
+   "id": "music-classical-cn",
+   "name": "中国古典音乐",
+   "handle": "@xy.music.classicalcn",
+   "category": "music",
+   "glyph": "乐",
+   "subscribers": 0,
+   "videoCount": 3,
+   "joined": "2026-12-02",
+   "description": "本站自有素材·中国古典音乐长时段合辑：古筝、琵琶、竹笛、二胡等民乐，以及民歌与草原金曲。视频托管于本站存储桶，支持拖动进度与倍速。"
+  },
+  {
+   "id": "baiyun",
+   "name": "白云观道乐",
+   "handle": "@baiyunguan",
+   "category": "taoism",
+   "glyph": "道",
+   "subscribers": 86400,
+   "videoCount": 6,
+   "joined": "2020-09-01",
+   "description": "记录道教音乐与日常仪轨：早晚功课、步虚、斋醮科仪的现场片段，以及《道德经》的慢读与讲解。内容定位为传统文化艺术展示。"
+  },
+  {
+   "id": "lingyan",
+   "name": "灵岩梵音",
+   "handle": "@lingyanfanxin",
+   "category": "buddhism",
+   "glyph": "禅",
+   "subscribers": 214300,
+   "videoCount": 8,
+   "joined": "2019-11-20",
+   "description": "梵呗、诵经与禅修引导。以寺院日常为线索，收录钟声、早课、晚课与坐香引导，供静心与了解汉传佛教仪轨之用。"
+  },
+  {
+   "id": "ziping",
+   "name": "子平讲堂",
+   "handle": "@ziping.tang",
+   "category": "bazi",
+   "glyph": "命",
+   "subscribers": 97300,
+   "videoCount": 6,
+   "joined": "2022-02-18",
+   "description": "从零开始讲传统子平命理：天干地支、五行生克、十神、大运流年。以古籍与排盘实操为主，做传统文化科普，不做预测与咨询。"
+  },
+  {
+   "id": "dizang",
+   "name": "地藏讲堂",
+   "handle": "@dizang.sutra",
+   "category": "buddhism",
+   "glyph": "藏",
+   "subscribers": 0,
+   "videoCount": 14,
+   "joined": "2026-11-27",
+   "description": "《地藏菩萨本愿经》十三品完整诵读，以及《往生咒》功德利益讲解。视频为本站自有素材，逐品编排，便于按顺序听闻。"
+  },
+  {
+   "id": "yushu",
+   "name": "玉枢讲堂",
+   "handle": "@yushu.jing",
+   "category": "taoism",
+   "glyph": "雷",
+   "subscribers": 0,
+   "videoCount": 10,
+   "joined": "2026-12-02",
+   "description": "《玉枢宝经》导论、实修心法与《玉枢宝忏》过忏记录，按课程顺序编排，便于连续学习与听闻。"
+  },
+  {
+   "id": "sanguan",
+   "name": "三官讲堂",
+   "handle": "@sanguan.jing",
+   "category": "taoism",
+   "glyph": "官",
+   "subscribers": 0,
+   "videoCount": 7,
+   "joined": "2026-12-02",
+   "description": "悟真会公益讲经《三官经》系列，讲解赐福、赦罪、解厄的含义与正信观念，按讲次编排。"
+  }
+ ],
+ "videos": [
+  {
+   "id": "v01",
+   "title": "古琴《平湖秋月》· 月下独奏（现场收音）",
+   "channelId": "shanjian",
+   "category": "music",
+   "duration": 768,
+   "views": 482310,
+   "publishedAt": "2026-10-18",
+   "tags": [
+    "古琴",
+    "民乐",
+    "静心",
+    "现场"
+   ],
+   "description": "月下庭院实景录音，一把明代样式仲尼式古琴，未加后期混响。\n\n曲目源自广东音乐，经琴家移植为琴曲，写中秋月夜湖面澄澈之境。建议佩戴耳机，音量中等。\n\n章节见播放器进度条上的分段标记。",
+   "file": null,
+   "sourceId": "BaKoxhavFBM",
+   "thumb": "https://i.ytimg.com/vi/BaKoxhavFBM/hqdefault.jpg",
+   "uploader": "Chinese Moonlit Pavilion | 靜月軒"
+  },
+  {
+   "id": "v02",
+   "title": "尺八《空》· 山谷回声 30 分钟",
+   "channelId": "shanjian",
+   "category": "music",
+   "duration": 1880,
+   "views": 356120,
+   "publishedAt": "2026-09-30",
+   "tags": [
+    "尺八",
+    "环境音",
+    "助眠",
+    "长视频"
+   ],
+   "description": "在浙西山谷录制的一支尺八独奏，保留了风穿竹林与远处溪流的环境声。\n\n全曲无固定节拍，以气息为本，适合冥想、写作与睡前播放。\n\n提示：本视频为长时段环境音乐，画面为固定机位实拍，可作背景播放。",
+   "file": null,
+   "sourceId": "4vWGKopVVAQ",
+   "thumb": "https://i.ytimg.com/vi/4vWGKopVVAQ/hqdefault.jpg",
+   "uploader": "Zentune Relax"
+  },
+  {
+   "id": "v03",
+   "title": "雨落竹林 · 60 分钟白噪音（4K 实拍）",
+   "channelId": "shanjian",
+   "category": "music",
+   "duration": 3600,
+   "views": 1204500,
+   "publishedAt": "2026-08-11",
+   "tags": [
+    "白噪音",
+    "助眠",
+    "雨声",
+    "长视频"
+   ],
+   "description": "莫干山竹林，梅雨季实拍一小时，未做循环处理，画面与声音连续。\n\n适合：专注工作、阅读、午休、婴儿入睡。若用于睡眠，建议开启定时关闭并调低音量。",
+   "file": null,
+   "sourceId": "GXFymQSWP6k",
+   "thumb": "https://i.ytimg.com/vi/GXFymQSWP6k/hqdefault.jpg",
+   "uploader": "古风助眠馆"
+  },
+  {
+   "id": "v04",
+   "title": "古筝《渔舟唱晚》· 高清现场版",
+   "channelId": "shanjian",
+   "category": "music",
+   "duration": 516,
+   "views": 289440,
+   "publishedAt": "2026-07-22",
+   "tags": [
+    "古筝",
+    "民乐",
+    "现场"
+   ],
+   "description": "娄树华传谱版本，二十一弦筝演奏。\n\n乐曲描绘夕阳西下、渔舟归港、渔歌四起的江南水乡图景。中段快板为双手摇指与刮奏，是全曲最见功力之处。",
+   "file": null,
+   "sourceId": "JZ5oKRKhBQU",
+   "thumb": "https://i.ytimg.com/vi/JZ5oKRKhBQU/hqdefault.jpg",
+   "uploader": "Yume Piano Studio"
+  },
+  {
+   "id": "v05",
+   "title": "箫与钢琴《寒山僧踪》· 双乐器对话",
+   "channelId": "shanjian",
+   "category": "music",
+   "duration": 372,
+   "views": 176800,
+   "publishedAt": "2026-06-05",
+   "tags": [
+    "箫",
+    "钢琴",
+    "新编",
+    "静心"
+   ],
+   "description": "洞箫与钢琴的对话版本，录音于一座老教堂的空厅，利用了自然的长混响。\n\n编配思路：箫保留原曲的呼吸与留白，钢琴以极简织体铺底，不加鼓点。",
+   "file": null,
+   "sourceId": "OMa7oBtfeAI",
+   "thumb": "https://i.ytimg.com/vi/OMa7oBtfeAI/hqdefault.jpg",
+   "uploader": "Zentune Relax"
+  },
+  {
+   "id": "v06",
+   "title": "敦煌琵琶谱复原演奏《倾杯乐》",
+   "channelId": "shanjian",
+   "category": "music",
+   "duration": 845,
+   "views": 233900,
+   "publishedAt": "2026-05-14",
+   "tags": [
+    "琵琶",
+    "敦煌",
+    "复原",
+    "学术"
+   ],
+   "description": "依据 P.3808 敦煌琵琶谱，参考叶栋、席臻贯等学者的译谱方案复原演奏。\n\n本片含演奏与讲解两部分：前半段为完整曲目，后半段说明谱字、定弦与节拍推断的差异。复原演奏存在多种学术意见，本片仅呈现其中一种。",
+   "file": null,
+   "sourceId": "_vIu_cWpr1M",
+   "thumb": "https://i.ytimg.com/vi/_vIu_cWpr1M/hqdefault.jpg",
+   "uploader": "古典音樂 - Chinese Traditional Music"
+  },
+  {
+   "id": "r2m01",
+   "title": "我愛你勝過你愛我 · 2026-12-02",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 3000,
+   "views": 34515,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌",
+    "2026"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/我愛你勝過你愛我 -  - 2026-12-02 15-27-59_0.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m01.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m02",
+   "title": "沒有你陪伴真的好孤單 · 夢然 現場版",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 2400,
+   "views": 49449,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌",
+    "梦然"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/沒有你陪伴真的好孤單 - 夢然 《現場版》.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m02.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m03",
+   "title": "我走后 · 深情版",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 240,
+   "views": 46718,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌",
+    "深情"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/我走后 (深情版).mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m03.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m04",
+   "title": "迟来的爱 · 新版",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 200,
+   "views": 37004,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌",
+    "新版"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/迟来的爱 (新版).mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m04.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m05",
+   "title": "若月亮没来",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 210,
+   "views": 71263,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌",
+    "抖音"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/若月亮没来 (若是月亮还没来).mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m05.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m06",
+   "title": "可不可以 · 抖音热歌",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 230,
+   "views": 30427,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "热歌",
+    "抖音"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/可不可以 (抖音热歌).mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m06.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m07",
+   "title": "痴心不改 · R&B 版",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 360,
+   "views": 86330,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "R&B",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/痴心不改 (R&B版).mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m07.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m08",
+   "title": "天使的翅膀 · Angel's Wing",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 230,
+   "views": 58766,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/天使的翅膀 Angel's Wing.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m08.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m09",
+   "title": "每個為愛受過傷的人 · 艾芯 Cori",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 660,
+   "views": 46644,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌",
+    "治愈"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/每個為愛受過傷的人，都曾被這首歌拯救過… 艾芯Cori 唱進心坎的《夢醒時分》｜敬那些為愛流過的淚與釋懷 [EN-CN Subs].mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m09.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m10",
+   "title": "愛笑的眼睛 · 徐若瑄 / 林俊杰 Cover",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 2700,
+   "views": 29446,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "翻唱",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/《愛笑的眼睛》- 徐若瑄 - 林俊杰｜Cover by Sasa Myung（莎莎）｜Memory-Chamber Ver.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m10.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m11",
+   "title": "如果沒有他你還愛我嗎",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 330,
+   "views": 93084,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/如果沒有他你還愛我嗎.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m11.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m12",
+   "title": "你的选择",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 300,
+   "views": 36247,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/你的选择.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m12.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m13",
+   "title": "錯錯錯",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 360,
+   "views": 97501,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/錯錯錯.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m13.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m14",
+   "title": "搀扶",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 420,
+   "views": 31302,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "经典",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/搀扶.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m14.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m15",
+   "title": "畢竟深愛過",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 310,
+   "views": 55851,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/畢竟深愛過.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m15.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m16",
+   "title": "我愛你勝過你愛我",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 340,
+   "views": 96761,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/我愛你勝過你愛我.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m16.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m17",
+   "title": "姑娘别哭泣",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 280,
+   "views": 95412,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/姑娘别哭泣.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m17.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m18",
+   "title": "犯錯",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 200,
+   "views": 63179,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/犯錯.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m18.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m19",
+   "title": "得到你的人卻得不到你的心",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 250,
+   "views": 99274,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/得到你的人卻得不到你的心.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m19.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m20",
+   "title": "只是太爱你",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 300,
+   "views": 61668,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/只是太爱你.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m20.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m21",
+   "title": "包容",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 270,
+   "views": 98068,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/包容.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m21.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m22",
+   "title": "不要在我寂寞的時候說愛我（國）",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 480,
+   "views": 75316,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌",
+    "粤语"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/不要在我寂寞的時候說愛我（國）.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m22.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m23",
+   "title": "半生雪",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 200,
+   "views": 66914,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "古风",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/半生雪.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m23.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m24",
+   "title": "没有你陪伴我真的好孤单",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 400,
+   "views": 65641,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/没有你陪伴我真的好孤单.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m24.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m25",
+   "title": "愛情碼頭",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 300,
+   "views": 50255,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/愛情碼頭.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m25.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m26",
+   "title": "小三",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 440,
+   "views": 86051,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/小三.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m26.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m27",
+   "title": "漂亮的姑娘就要嫁人啦",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 300,
+   "views": 76413,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/漂亮的姑娘就要嫁人啦.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m27.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m28",
+   "title": "心痛2009",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 370,
+   "views": 94247,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌",
+    "影视"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/心痛2009.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m28.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m29",
+   "title": "張北北 · 擁抱你離去",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 420,
+   "views": 74491,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌",
+    "歌词字幕"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/【HD】張北北 - 擁抱你離去 [歌詞字幕][完整高清音質] ♫ Zhang Bei Bei - Hug You To Leave.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m29.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m30",
+   "title": "你那麼愛她 · R&B × Emo 改編",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 3000,
+   "views": 69894,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "R&B",
+    "Emo",
+    "深夜"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/你那麼愛她｜R&B × Emo 改編｜為什麼不把她留下｜深夜別一個人聽.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m30.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m31",
+   "title": "Sad Song · Dissolve | 錯位時空",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 500,
+   "views": 40302,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "影视",
+    "寒武纪"
+   ],
+   "description": "本站自有素材·流行情歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/Sad Song：Dissolve | 錯位時空 - 艾辰『我吹過妳吹過的晚風，那我們算不算相擁』電視劇《寒武紀》They say that love is sad! Tears ran away!.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m31.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m32",
+   "title": "西海情歌 · 降央卓瑪 超高无损音質",
+   "channelId": "music-classic",
+   "category": "music",
+   "duration": 1200,
+   "views": 20423,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "经典",
+    "老歌",
+    "无损"
+   ],
+   "description": "本站自有素材·经典老歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/西海情歌 - 降央卓瑪 - 『超高无损音質』【動態歌詞Lyrics】.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m32.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m33",
+   "title": "你是我最爱的女人 · 冷漠",
+   "channelId": "music-classic",
+   "category": "music",
+   "duration": 2100,
+   "views": 70284,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "经典",
+    "老歌"
+   ],
+   "description": "本站自有素材·经典老歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/你是我最爱的女人.冷漠.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m33.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m34",
+   "title": "许多年以后",
+   "channelId": "music-classic",
+   "category": "music",
+   "duration": 380,
+   "views": 48729,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "经典",
+    "老歌"
+   ],
+   "description": "本站自有素材·经典老歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/许多年以后.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m34.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m35",
+   "title": "游山恋",
+   "channelId": "music-classic",
+   "category": "music",
+   "duration": 560,
+   "views": 63280,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "经典",
+    "老歌"
+   ],
+   "description": "本站自有素材·经典老歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/游山恋.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m35.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m36",
+   "title": "西海情歌",
+   "channelId": "music-classic",
+   "category": "music",
+   "duration": 300,
+   "views": 49096,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "经典",
+    "老歌"
+   ],
+   "description": "本站自有素材·经典老歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/西海情歌.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m36.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m37",
+   "title": "漂洋过海来看你",
+   "channelId": "music-classic",
+   "category": "music",
+   "duration": 300,
+   "views": 29135,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "经典",
+    "老歌"
+   ],
+   "description": "本站自有素材·经典老歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/漂洋过海来看你.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m37.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m38",
+   "title": "童話",
+   "channelId": "music-classic",
+   "category": "music",
+   "duration": 290,
+   "views": 49155,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "经典",
+    "老歌"
+   ],
+   "description": "本站自有素材·经典老歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/童話.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m38.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m39",
+   "title": "莫问归期 · 中国风官方MV",
+   "channelId": "music-classic",
+   "category": "music",
+   "duration": 1400,
+   "views": 85111,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "经典",
+    "中国风",
+    "MV"
+   ],
+   "description": "本站自有素材·经典老歌。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/中国风《莫问归期》官方MV.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m39.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m40",
+   "title": "关关难过关关过 · 治愈版",
+   "channelId": "music-healing",
+   "category": "music",
+   "duration": 380,
+   "views": 24702,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "治愈",
+    "助眠",
+    "放松"
+   ],
+   "description": "本站自有素材·治愈助眠音乐。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/关关难过关关过 (治愈版).mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m40.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m41",
+   "title": "三寸天堂 · 步步惊心 片尾曲",
+   "channelId": "music-ost",
+   "category": "music",
+   "duration": 320,
+   "views": 78757,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "OST",
+    "影视",
+    "片尾曲"
+   ],
+   "description": "本站自有素材·影视原声。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/三寸天堂 (《步步惊心》电视剧片尾曲).mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m41.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m42",
+   "title": "You Are The Reason · Calum Scott",
+   "channelId": "music-western",
+   "category": "music",
+   "duration": 1800,
+   "views": 96336,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "西洋",
+    "英文歌",
+    "Official Video"
+   ],
+   "description": "本站自有素材·西洋歌曲。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/Calum Scott - You Are The Reason (Official Video).mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m42.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "r2m43",
+   "title": "求佛",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 360,
+   "views": 96280,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "流行",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌与现代华语歌曲。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/求佛.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/r2m43.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "v07",
+   "title": "早课 ·《太上老君说常清静经》全本",
+   "channelId": "baiyun",
+   "category": "taoism",
+   "duration": 2530,
+   "views": 612800,
+   "publishedAt": "2026-10-02",
+   "tags": [
+    "道乐",
+    "早课",
+    "清静经",
+    "诵经"
+   ],
+   "description": "清晨五点半，殿内早课实录。《常清静经》全本诵持，配铛子、木鱼、磬。\n\n经文要旨：以“清静”为宗，讲人心好静而欲牵之，能遣欲则心自静。本片仅作经文与仪轨展示。\n\n章节见播放器进度条上的分段标记。",
+   "file": null,
+   "sourceId": "49U1O6uhPJY",
+   "thumb": "https://i.ytimg.com/vi/49U1O6uhPJY/hqdefault.jpg",
+   "uploader": "全真道經團 張建偉"
+  },
+  {
+   "id": "v08",
+   "title": "道教音乐《步虚》· 白云观经乐团",
+   "channelId": "baiyun",
+   "category": "taoism",
+   "duration": 1104,
+   "views": 342100,
+   "publishedAt": "2026-09-08",
+   "tags": [
+    "道乐",
+    "步虚",
+    "经乐团",
+    "非遗"
+   ],
+   "description": "《步虚》为道教斋醮中的核心韵腔，模拟仙人步虚凌空之声。\n\n本片由经乐团完整演唱一阕，含领唱、和腔与器乐过门，字幕标注韵腔结构与锣鼓点。",
+   "file": null,
+   "sourceId": "dfpHRNStkHM",
+   "thumb": "https://i.ytimg.com/vi/dfpHRNStkHM/hqdefault.jpg",
+   "uploader": "全真道經團 張建偉"
+  },
+  {
+   "id": "v09",
+   "title": "《道德经》第一章 · 慢读与讲解",
+   "channelId": "baiyun",
+   "category": "taoism",
+   "duration": 1000,
+   "views": 198700,
+   "publishedAt": "2026-08-19",
+   "tags": [
+    "道德经",
+    "讲解",
+    "老子",
+    "哲学"
+   ],
+   "description": "“道可道，非常道；名可名，非常名。”逐句慢读，再讲王弼本与帛书本的文字差异。\n\n本讲只做文本与思想梳理，不涉及修行指导。建议先听一遍原文朗读，再听讲解。",
+   "file": null,
+   "sourceId": "5KHFgQZILRY",
+   "thumb": "https://i.ytimg.com/vi/5KHFgQZILRY/hqdefault.jpg",
+   "uploader": "全真道經團 張建偉"
+  },
+  {
+   "id": "v10",
+   "title": "太极导引 · 晨练配乐 40 分钟",
+   "channelId": "baiyun",
+   "category": "taoism",
+   "duration": 2400,
+   "views": 451600,
+   "publishedAt": "2026-07-30",
+   "tags": [
+    "太极",
+    "导引",
+    "配乐",
+    "长视频"
+   ],
+   "description": "为晨练设计的配乐：以笙、笛、鼓点引导呼吸节奏，每十分钟一个段落，速度由缓入稳。\n\n动作请依师承学习，本片仅提供练习音乐，不构成运动指导。",
+   "file": null,
+   "sourceId": "UD_rMWikA4c",
+   "thumb": "https://i.ytimg.com/vi/UD_rMWikA4c/hqdefault.jpg",
+   "uploader": "全真道經團 張建偉"
+  },
+  {
+   "id": "v11",
+   "title": "斋醮科仪 · 施食片段（文化记录）",
+   "channelId": "baiyun",
+   "category": "taoism",
+   "duration": 1653,
+   "views": 156200,
+   "publishedAt": "2026-06-21",
+   "tags": [
+    "科仪",
+    "斋醮",
+    "纪录",
+    "民俗"
+   ],
+   "description": "中元节期间一场斋醮的施食片段，经主办方同意拍摄，未摄录信众个人信息。\n\n本片作为民俗与音乐记录，配有科仪流程说明字幕；不提供任何形式的法事服务。",
+   "file": null,
+   "sourceId": "kkrBJdpZbX4",
+   "thumb": "https://i.ytimg.com/vi/kkrBJdpZbX4/hqdefault.jpg",
+   "uploader": "全真道經團 張建偉"
+  },
+  {
+   "id": "v12",
+   "title": "道乐乐器 · 铛子与笙的对话",
+   "channelId": "baiyun",
+   "category": "taoism",
+   "duration": 712,
+   "views": 88900,
+   "publishedAt": "2026-05-09",
+   "tags": [
+    "乐器",
+    "笙",
+    "铛子",
+    "道乐"
+   ],
+   "description": "近距离收录道乐中的两件核心乐器：铛子（小镲）与笙。\n\n前半段分别独奏，展示铛子的“花点”与笙的持续和音；后半段合奏一段《小赞》，并讲解道乐乐队的位置与分工。",
+   "file": null,
+   "sourceId": "11AU-OcWQy4",
+   "thumb": "https://i.ytimg.com/vi/11AU-OcWQy4/hqdefault.jpg",
+   "uploader": "兩岸道教音樂會"
+  },
+  {
+   "id": "v13",
+   "title": "《心经》梵唱 · 灵岩寺晚课实录",
+   "channelId": "lingyan",
+   "category": "buddhism",
+   "duration": 588,
+   "views": 892400,
+   "publishedAt": "2026-10-09",
+   "tags": [
+    "心经",
+    "梵呗",
+    "晚课",
+    "诵经"
+   ],
+   "description": "晚课时分的《般若波罗蜜多心经》梵唱，木鱼与引磬为节。\n\n全片一镜到底，字幕为玄奘译本全文。若用于日常诵读，可循环播放。",
+   "file": null,
+   "sourceId": "HTPnLo9M8hE",
+   "thumb": "https://i.ytimg.com/vi/HTPnLo9M8hE/hqdefault.jpg",
+   "uploader": "Sorrowless State"
+  },
+  {
+   "id": "v14",
+   "title": "《大悲咒》木鱼版 · 108 遍",
+   "channelId": "lingyan",
+   "category": "buddhism",
+   "duration": 3510,
+   "views": 1503200,
+   "publishedAt": "2026-09-12",
+   "tags": [
+    "大悲咒",
+    "木鱼",
+    "长视频",
+    "诵经"
+   ],
+   "description": "八十四句《大悲咒》连续诵持一百零八遍，节奏稳定，无间断。\n\n适合作为日常功课的背景音。长时间播放请注意音量，避免入耳过久。",
+   "file": null,
+   "sourceId": "aI_iINaW650",
+   "thumb": "https://i.ytimg.com/vi/aI_iINaW650/hqdefault.jpg",
+   "uploader": "Sorrowless State"
+  },
+  {
+   "id": "v15",
+   "title": "禅坐引导 20 分钟 · 呼吸与观照",
+   "channelId": "lingyan",
+   "category": "buddhism",
+   "duration": 1200,
+   "views": 523700,
+   "publishedAt": "2026-08-28",
+   "tags": [
+    "禅修",
+    "冥想",
+    "引导",
+    "呼吸"
+   ],
+   "description": "一段基础的坐香引导：调身、调息、数息、观照。\n\n全程约二十分钟，分为坐姿、调息、数息、观照、回向五个阶段，章节见播放器进度条。\n\n若有身心疾病，请先咨询医师；本片不替代任何医疗建议。",
+   "file": null,
+   "sourceId": "H1A9wihkY1c",
+   "thumb": "https://i.ytimg.com/vi/H1A9wihkY1c/hqdefault.jpg",
+   "uploader": "Sorrowless State"
+  },
+  {
+   "id": "v16",
+   "title": "梵呗《炉香赞》· 完整仪轨",
+   "channelId": "lingyan",
+   "category": "buddhism",
+   "duration": 916,
+   "views": 267800,
+   "publishedAt": "2026-07-15",
+   "tags": [
+    "梵呗",
+    "炉香赞",
+    "仪轨",
+    "佛乐"
+   ],
+   "description": "《炉香赞》为汉传佛教常用赞偈，法会起始唱诵。\n\n本片完整记录：上香、唱赞、称圣号、三皈依，字幕标注板眼与法器位置，便于了解仪轨结构。",
+   "file": null,
+   "sourceId": "oQ7E6Jq1a7s",
+   "thumb": "https://i.ytimg.com/vi/oQ7E6Jq1a7s/hqdefault.jpg",
+   "uploader": "Sorrowless State"
+  },
+  {
+   "id": "v17",
+   "title": "佛乐新编《云水禅心》· 古琴版",
+   "channelId": "lingyan",
+   "category": "buddhism",
+   "duration": 444,
+   "views": 734500,
+   "publishedAt": "2026-06-02",
+   "tags": [
+    "佛乐",
+    "古琴",
+    "新编",
+    "静心"
+   ],
+   "description": "以古琴重新编配的《云水禅心》，减字谱由本频道整理。\n\n编配保留了原曲的旋律骨架，以散音与泛音表现云水流动，中段加入一段吟猱，速度放慢约三成。",
+   "file": null,
+   "sourceId": "3p31doZDAtc",
+   "thumb": "https://i.ytimg.com/vi/3p31doZDAtc/hqdefault.jpg",
+   "uploader": "Sorrowless State"
+  },
+  {
+   "id": "v18",
+   "title": "寺院的一天 · 从钟声到药石（纪录）",
+   "channelId": "lingyan",
+   "category": "buddhism",
+   "duration": 1360,
+   "views": 411900,
+   "publishedAt": "2026-04-27",
+   "tags": [
+    "纪录",
+    "寺院",
+    "日常",
+    "文化"
+   ],
+   "description": "以一天为线索，记录寺院从凌晨钟声、早课、过堂、出坡到晚间药石的作息。\n\n拍摄获得常住许可，未拍摄殿堂内部法器特写以外的区域，人物均经同意出镜。",
+   "file": null,
+   "sourceId": "xzQUBM74Ubo",
+   "thumb": "https://i.ytimg.com/vi/xzQUBM74Ubo/hqdefault.jpg",
+   "uploader": "Sorrowless State"
+  },
+  {
+   "id": "v19",
+   "title": "十天干性格速览 · 甲乙丙丁戊己庚辛壬癸",
+   "channelId": "ziping",
+   "category": "bazi",
+   "duration": 1100,
+   "views": 738200,
+   "publishedAt": "2026-10-16",
+   "tags": [
+    "天干",
+    "基础",
+    "入门",
+    "子平"
+   ],
+   "description": "讲清十天干的基本象义：甲木参天、乙木藤萝、丙火太阳、丁火灯烛……\n\n每干给出「象、性、常见表现」三层，配合古籍原文与生活化例子。这是入门第一课，不涉及吉凶判断。\n\n章节见播放器进度条上的分段标记。",
+   "file": null,
+   "sourceId": "36OaozEDLOM",
+   "thumb": "https://i.ytimg.com/vi/36OaozEDLOM/hqdefault.jpg",
+   "uploader": "国学分享"
+  },
+  {
+   "id": "v20",
+   "title": "十神关系图解 · 正官七杀正印偏印一次讲透",
+   "channelId": "ziping",
+   "category": "bazi",
+   "duration": 1450,
+   "views": 612300,
+   "publishedAt": "2026-09-25",
+   "tags": [
+    "十神",
+    "基础",
+    "图解",
+    "子平"
+   ],
+   "description": "十神不是十个标签，而是「我」与其余七字的五种关系 × 阴阳同异。\n\n本片用一张关系图推演十神的生成，再逐个讲象义与常见组合，最后用三个命例演示如何读十神结构。\n\n讲义要点：生我者印、我生者食伤、克我者官杀、我克者财、同我者比劫。",
+   "file": null,
+   "sourceId": "NqZJFmj5v7E",
+   "thumb": "https://i.ytimg.com/vi/NqZJFmj5v7E/hqdefault.jpg",
+   "uploader": "国学分享"
+  },
+  {
+   "id": "v21",
+   "title": "大运与流年怎么排 · 一步看懂起运",
+   "channelId": "ziping",
+   "category": "bazi",
+   "duration": 1296,
+   "views": 489100,
+   "publishedAt": "2026-08-30",
+   "tags": [
+    "大运",
+    "流年",
+    "排盘",
+    "进阶"
+   ],
+   "description": "阳男阴女顺排、阴男阳女逆排，三天折一年——起运的计算常被讲乱。\n\n本片以两个真实出生时间为例，手把手排月柱、定顺逆、算起运岁数，再叠加流年，讲清「大运管十年、流年管一年」的层级关系。",
+   "file": null,
+   "sourceId": "Terr41gvyKQ",
+   "thumb": "https://i.ytimg.com/vi/Terr41gvyKQ/hqdefault.jpg",
+   "uploader": "国学分享"
+  },
+  {
+   "id": "v22",
+   "title": "地支藏干速记 · 十二地支全解",
+   "channelId": "ziping",
+   "category": "bazi",
+   "duration": 1184,
+   "views": 356700,
+   "publishedAt": "2026-07-19",
+   "tags": [
+    "地支",
+    "藏干",
+    "基础",
+    "记忆法"
+   ],
+   "description": "十二地支各藏一至三干，是断命局力量轻重的关键。\n\n本片给出一套口诀与图像记忆法，逐支讲解本气、中气、余气，并说明为何「月令藏干」在判断格局时权重最高。",
+   "file": null,
+   "sourceId": "LV6UuMFMgLc",
+   "thumb": "https://i.ytimg.com/vi/LV6UuMFMgLc/hqdefault.jpg",
+   "uploader": "国学分享"
+  },
+  {
+   "id": "v23",
+   "title": "八字排盘实操 · 从出生时间到四柱",
+   "channelId": "ziping",
+   "category": "bazi",
+   "duration": 1568,
+   "views": 803600,
+   "publishedAt": "2026-06-14",
+   "tags": [
+    "排盘",
+    "实操",
+    "入门",
+    "工具"
+   ],
+   "description": "不用软件，只用一张万年历与五虎遁、五鼠遁口诀，从出生年月日时推出四柱。\n\n包含：年柱以立春为界的争议、月柱节气分界、日柱的干支推算、时柱的五鼠遁。结尾用三个案例验证。",
+   "file": null,
+   "sourceId": "cTLakK_-vx0",
+   "thumb": "https://i.ytimg.com/vi/cTLakK_-vx0/hqdefault.jpg",
+   "uploader": "国学分享"
+  },
+  {
+   "id": "v24",
+   "title": "五行生克与调候 · 命局的冷热燥湿",
+   "channelId": "ziping",
+   "category": "bazi",
+   "duration": 1395,
+   "views": 298400,
+   "publishedAt": "2026-05-03",
+   "tags": [
+    "五行",
+    "调候",
+    "进阶",
+    "子平"
+   ],
+   "description": "生克是骨架，调候是气候。同样一个「火旺」，生于冬月与生于夏月，取用思路完全不同。\n\n本片讲《穷通宝鉴》的调候思路与「寒暖燥湿」的判断，并用四组对比命例说明：为何不能只数五行个数。",
+   "file": null,
+   "sourceId": "wnMex1Gux_U",
+   "thumb": "https://i.ytimg.com/vi/wnMex1Gux_U/hqdefault.jpg",
+   "uploader": "国学分享"
+  },
+  {
+   "id": "dz01",
+   "title": "地藏经 · 忉利天宫神通品第一",
+   "channelId": "dizang",
+   "category": "buddhism",
+   "duration": 349,
+   "views": 0,
+   "publishedAt": "2026-11-27",
+   "tags": [
+    "地藏经",
+    "诵读",
+    "第一品"
+   ],
+   "description": "《地藏菩萨本愿经》第一品：佛在忉利天为母说法，十方诸佛菩萨集会赞叹。\n\n本集视频正在重新整理，稍后可看；其余各品已可正常播放。",
+   "file": "地藏经/《地藏经》《地藏菩萨本愿经》忉利天宫神通品第一.mp4",
+   "sourceId": null,
+   "thumb": "https://i.ytimg.com/vi/GPpoZyQCsRU/hqdefault.jpg",
+   "uploader": "地藏讲堂"
+  },
+  {
+   "id": "dz02",
+   "title": "地藏经 · 分身集会品第二",
+   "channelId": "dizang",
+   "category": "buddhism",
+   "duration": 264,
+   "views": 0,
+   "publishedAt": "2026-11-27",
+   "tags": [
+    "地藏经",
+    "诵读",
+    "第二品"
+   ],
+   "description": "《地藏菩萨本愿经》第二品：百千万亿地藏菩萨分身，从诸方来集忉利天宫。",
+   "file": "地藏经/《地藏经》《地藏菩萨本愿经》分身集会品第二.mp4",
+   "sourceId": null,
+   "thumb": "https://i.ytimg.com/vi/LN0RtrmHzh8/hqdefault.jpg",
+   "uploader": "地藏讲堂"
+  },
+  {
+   "id": "dz03",
+   "title": "地藏经 · 观众生业缘品第三",
+   "channelId": "dizang",
+   "category": "buddhism",
+   "duration": 395,
+   "views": 0,
+   "publishedAt": "2026-11-27",
+   "tags": [
+    "地藏经",
+    "诵读",
+    "第三品"
+   ],
+   "description": "《地藏菩萨本愿经》第三品：地藏菩萨答摩耶夫人问，说阎浮众生业感之相。",
+   "file": "地藏经/《地藏经》《地藏菩萨本愿经》观众生业缘品第三.mp4",
+   "sourceId": null,
+   "thumb": "https://i.ytimg.com/vi/2BDBDzLNxVc/hqdefault.jpg",
+   "uploader": "地藏讲堂"
+  },
+  {
+   "id": "dz04",
+   "title": "地藏经 · 阎浮众生业感品第四",
+   "channelId": "dizang",
+   "category": "buddhism",
+   "duration": 712,
+   "views": 0,
+   "publishedAt": "2026-11-27",
+   "tags": [
+    "地藏经",
+    "诵读",
+    "第四品"
+   ],
+   "description": "《地藏菩萨本愿经》第四品：说阎浮提众生举心动念无非是罪，地藏菩萨久远劫来发愿度脱。",
+   "file": "地藏经/《地藏经》《地藏菩萨本愿经》阎浮众生业感品第四.mp4",
+   "sourceId": null,
+   "thumb": "https://i.ytimg.com/vi/q-HTGQs6qOo/hqdefault.jpg",
+   "uploader": "地藏讲堂"
+  },
+  {
+   "id": "dz05",
+   "title": "地藏经 · 地狱名号品第五",
+   "channelId": "dizang",
+   "category": "buddhism",
+   "duration": 325,
+   "views": 0,
+   "publishedAt": "2026-11-27",
+   "tags": [
+    "地藏经",
+    "诵读",
+    "第五品"
+   ],
+   "description": "《地藏菩萨本愿经》第五品：普贤菩萨请地藏菩萨说地狱名号及恶报之事。",
+   "file": "地藏经/《地藏经》《地藏菩萨本愿经》地狱名号品第五.mp4",
+   "sourceId": null,
+   "thumb": "https://i.ytimg.com/vi/Faej0phKHFg/hqdefault.jpg",
+   "uploader": "地藏讲堂"
+  },
+  {
+   "id": "dz06",
+   "title": "地藏经 · 如来赞叹品第六",
+   "channelId": "dizang",
+   "category": "buddhism",
+   "duration": 693,
+   "views": 0,
+   "publishedAt": "2026-11-27",
+   "tags": [
+    "地藏经",
+    "诵读",
+    "第六品"
+   ],
+   "description": "《地藏菩萨本愿经》第六品：世尊赞叹地藏菩萨威神慈悲，说供养地藏菩萨的种种利益。",
+   "file": "地藏经/《地藏经》《地藏菩萨本愿经》如来赞叹品第六.mp4",
+   "sourceId": null,
+   "thumb": "https://i.ytimg.com/vi/69tBCcVCepc/hqdefault.jpg",
+   "uploader": "地藏讲堂"
+  },
+  {
+   "id": "dz07",
+   "title": "地藏经 · 利益存亡品第七",
+   "channelId": "dizang",
+   "category": "buddhism",
+   "duration": 360,
+   "views": 0,
+   "publishedAt": "2026-11-27",
+   "tags": [
+    "地藏经",
+    "诵读",
+    "第七品"
+   ],
+   "description": "《地藏菩萨本愿经》第七品：说临终与七七日内为亡者修福的利益，以及造恶业的反面。",
+   "file": "地藏经/《地藏经》《地藏菩萨本愿经》利益存亡品第七.mp4",
+   "sourceId": null,
+   "thumb": "https://i.ytimg.com/vi/RVVM-BcxzGU/hqdefault.jpg",
+   "uploader": "地藏讲堂"
+  },
+  {
+   "id": "dz08",
+   "title": "地藏经 · 阎罗王众赞叹品第八",
+   "channelId": "dizang",
+   "category": "buddhism",
+   "duration": 618,
+   "views": 0,
+   "publishedAt": "2026-11-27",
+   "tags": [
+    "地藏经",
+    "诵读",
+    "第八品"
+   ],
+   "description": "《地藏菩萨本愿经》第八品：阎罗天子与鬼王众承佛威神，赞叹地藏菩萨不思议事。",
+   "file": "地藏经/《地藏经》《地藏菩萨本愿经》阎罗王众赞叹品第八.mp4",
+   "sourceId": null,
+   "thumb": "https://i.ytimg.com/vi/j3t7_0zU8C8/hqdefault.jpg",
+   "uploader": "地藏讲堂"
+  },
+  {
+   "id": "dz09",
+   "title": "地藏经 · 称佛名号品第九",
+   "channelId": "dizang",
+   "category": "buddhism",
+   "duration": 268,
+   "views": 0,
+   "publishedAt": "2026-11-27",
+   "tags": [
+    "地藏经",
+    "诵读",
+    "第九品"
+   ],
+   "description": "《地藏菩萨本愿经》第九品：地藏菩萨为未来众生说称佛名号、得无量功德的法门。",
+   "file": "地藏经/《地藏经》《地藏菩萨本愿经》称佛名号品第九.mp4",
+   "sourceId": null,
+   "thumb": "https://i.ytimg.com/vi/YbZQr0t4U2c/hqdefault.jpg",
+   "uploader": "地藏讲堂"
+  },
+  {
+   "id": "dz10",
+   "title": "地藏经 · 校量布施功德缘品第十",
+   "channelId": "dizang",
+   "category": "buddhism",
+   "duration": 364,
+   "views": 0,
+   "publishedAt": "2026-11-27",
+   "tags": [
+    "地藏经",
+    "诵读",
+    "第十品"
+   ],
+   "description": "《地藏菩萨本愿经》第十品：比较各种布施的功德轻重，说明发心与对象的差别。",
+   "file": "地藏经/《地藏经》《地藏菩萨本愿经》校量布施功德缘品第十.mp4",
+   "sourceId": null,
+   "thumb": "https://i.ytimg.com/vi/q3We1KKA0Jc/hqdefault.jpg",
+   "uploader": "地藏讲堂"
+  },
+  {
+   "id": "dz11",
+   "title": "地藏经 · 地神护法品第十一",
+   "channelId": "dizang",
+   "category": "buddhism",
+   "duration": 211,
+   "views": 0,
+   "publishedAt": "2026-11-27",
+   "tags": [
+    "地藏经",
+    "诵读",
+    "第十一品"
+   ],
+   "description": "《地藏菩萨本愿经》第十一品：坚牢地神发愿护持供养地藏菩萨者，世尊印可。",
+   "file": "地藏经/《地藏经》《地藏菩萨本愿经》地神护法品第十一.mp4",
+   "sourceId": null,
+   "thumb": "https://i.ytimg.com/vi/citHnlznQbo/hqdefault.jpg",
+   "uploader": "地藏讲堂"
+  },
+  {
+   "id": "dz12",
+   "title": "地藏经 · 见闻利益品第十二",
+   "channelId": "dizang",
+   "category": "buddhism",
+   "duration": 889,
+   "views": 0,
+   "publishedAt": "2026-11-27",
+   "tags": [
+    "地藏经",
+    "诵读",
+    "第十二品"
+   ],
+   "description": "《地藏菩萨本愿经》第十二品：观世音菩萨请说地藏菩萨利益人天之事，世尊详述见闻利益。",
+   "file": "地藏经/《地藏经》《地藏菩萨本愿经》见闻利益品第十二.mp4",
+   "sourceId": null,
+   "thumb": "https://i.ytimg.com/vi/4w_l0CleKvA/hqdefault.jpg",
+   "uploader": "地藏讲堂"
+  },
+  {
+   "id": "dz13",
+   "title": "地藏经 · 嘱累人天品第十三",
+   "channelId": "dizang",
+   "category": "buddhism",
+   "duration": 404,
+   "views": 0,
+   "publishedAt": "2026-11-27",
+   "tags": [
+    "地藏经",
+    "诵读",
+    "第十三品"
+   ],
+   "description": "《地藏菩萨本愿经》第十三品：世尊将人天众生嘱累地藏菩萨，全经圆满。",
+   "file": "地藏经/《地藏经》《地藏菩萨本愿经》嘱累人天品第十三.mp4",
+   "sourceId": null,
+   "thumb": "https://i.ytimg.com/vi/fdowBIYEdzg/hqdefault.jpg",
+   "uploader": "地藏讲堂"
+  },
+  {
+   "id": "v25",
+   "title": "大悲咒 | TA PEI COU | Maha Karuna Dharani",
+   "channelId": "lingyan",
+   "category": "buddhism",
+   "duration": 0,
+   "views": 0,
+   "publishedAt": "2026-12-01",
+   "tags": [
+    "大悲咒",
+    "Maha Karuna Dharani",
+    "诵经"
+   ],
+   "description": "Maha Karuna Dharani 大悲咒完整诵持。",
+   "file": "大悲咒 | TA PEI COU | Maha Karuna Dharani/大悲咒 | TA PEI COU | Maha Karuna Dharani.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/v25.jpg",
+   "uploader": "Sorrowless State"
+  },
+  {
+   "id": "v26",
+   "title": "文殊大威德金剛祈禱文-大威德金剛心咒-大威德金剛根本咒念修儀軌-文殊菩薩-大威德金剛火供-Yamantaka Mantra-莫爾根唱誦",
+   "channelId": "lingyan",
+   "category": "buddhism",
+   "duration": 0,
+   "views": 0,
+   "publishedAt": "2026-12-01",
+   "tags": [
+    "文殊",
+    "大威德金剛",
+    "Yamantaka Mantra",
+    "莫爾根唱誦"
+   ],
+   "description": "文殊大威德金剛祈禱文、大威德金剛心咒、根本咒念修儀軌、大威德金剛火供，莫爾根唱誦。",
+   "file": "文殊大威德金剛祈禱文-大威德金剛心咒-大威德金剛根本咒念修儀軌-文殊菩薩-大威德金剛火供-Yamantaka Mantra-莫爾根唱誦/文殊大威德金剛祈禱文-大威德金剛心咒-大威德金剛根本咒念修儀軌-文殊菩薩-大威德金剛火供-Yamantaka Mantra-莫爾根唱誦.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/v26.jpg",
+   "uploader": "Sorrowless State"
+  },
+  {
+   "id": "ws01",
+   "title": "往生咒 · 功德利益",
+   "channelId": "dizang",
+   "category": "buddhism",
+   "duration": 915,
+   "views": 0,
+   "publishedAt": "2026-11-27",
+   "tags": [
+    "往生咒",
+    "拔一切业障根本得生净土陀罗尼",
+    "讲解"
+   ],
+   "description": "《拔一切业障根本得生净土陀罗尼》，即通常所说的往生咒。\n\n本片讲解此咒的出处、读诵方法与功德利益。4K 画质。",
+   "file": "往生咒/功德利益.mp4",
+   "sourceId": null,
+   "thumb": "https://i.ytimg.com/vi/Qpluo67RdTM/hqdefault.jpg",
+   "uploader": "Sorrowless State"
+  },
+  {
+   "id": "ys01",
+   "title": "《玉樞寶經》精義略說｜道教｜全真道｜清微派｜雷法｜雷部官將｜普化天尊｜西函道人",
+   "channelId": "yushu",
+   "category": "taoism",
+   "duration": 2055,
+   "views": 90063,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "玉枢宝经",
+    "道教",
+    "清微派",
+    "雷法",
+    "西函道人"
+   ],
+   "description": "西函道人讲解《玉枢宝经》精义，介绍全真道、清微派、雷法与雷部官将等相关背景。\n\n本站已托管完整视频，支持拖动进度与倍速。",
+   "file": "玉枢宝经/《玉樞寶經》精義略說｜道教｜全真道｜清微派｜雷法｜雷部官將｜普化天尊｜西函道人.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/ys01.jpg",
+   "uploader": ""
+  },
+  {
+   "id": "ys02",
+   "title": "《龍門心法》中的《玉樞經》｜道教｜全真道｜清微派｜雷法｜雷部官將｜普化天尊｜故宮｜紫禁城｜欽安殿｜西函道人",
+   "channelId": "yushu",
+   "category": "taoism",
+   "duration": 2665,
+   "views": 45946,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "玉枢经",
+    "龙门心法",
+    "全真道",
+    "清微派",
+    "西函道人"
+   ],
+   "description": "西函道人讲解《龙门心法》中的《玉枢经》，并介绍相关历史与修持背景。\n\n本站已托管完整视频，支持拖动进度与倍速。",
+   "file": "玉枢宝经/《龍門心法》中的《玉樞經》 ｜道教｜全真道｜清微派｜雷法｜雷部官將｜普化天尊｜故宮｜紫禁城｜欽安殿｜西函道人.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/ys02.jpg",
+   "uploader": ""
+  },
+  {
+   "id": "ys03",
+   "title": "《玉樞經》實修心法第一課【普化心咒、心與天的關係】",
+   "channelId": "yushu",
+   "category": "taoism",
+   "duration": 1882,
+   "views": 71193,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "玉枢经",
+    "实修心法",
+    "第一课",
+    "普化心咒"
+   ],
+   "description": "《玉枢经》实修心法第一课：普化心咒、心与天的关系。\n\n本站已托管完整视频，支持拖动进度与倍速。",
+   "file": "玉枢宝经/《玉樞經》實修心法第一課【普化心咒、心與天的關係】.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/ys03.jpg",
+   "uploader": ""
+  },
+  {
+   "id": "ys04",
+   "title": "《玉樞經》實修心法第二課【敬心】",
+   "channelId": "yushu",
+   "category": "taoism",
+   "duration": 2248,
+   "views": 37832,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "玉枢经",
+    "实修心法",
+    "第二课",
+    "敬心"
+   ],
+   "description": "《玉枢经》实修心法第二课：敬心。\n\n本站已托管完整视频，支持拖动进度与倍速。",
+   "file": "玉枢宝经/《玉樞經》實修心法第二課【敬心】.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/ys04.jpg",
+   "uploader": ""
+  },
+  {
+   "id": "ys05",
+   "title": "《玉樞經》實修心法第五課【章符法序言】",
+   "channelId": "yushu",
+   "category": "taoism",
+   "duration": 2258,
+   "views": 55334,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "玉枢经",
+    "实修心法",
+    "第五课",
+    "章符法序言"
+   ],
+   "description": "《玉枢经》实修心法第五课：章符法序言。\n\n本站已托管完整视频，支持拖动进度与倍速。",
+   "file": "玉枢宝经/《玉樞經》實修心法第五課【章符法序言】.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/ys05.jpg",
+   "uploader": ""
+  },
+  {
+   "id": "ys06",
+   "title": "《玉樞經》實修心法第七課【沈痾痼疾詛咒冤牽章、消口舌唇吻章、土皇神煞禁忌章】",
+   "channelId": "yushu",
+   "category": "taoism",
+   "duration": 2480,
+   "views": 36661,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "玉枢经",
+    "实修心法",
+    "第七课"
+   ],
+   "description": "《玉枢经》实修心法第七课：沈痾痼疾诅咒冤牵章、消口舌唇吻章、土皇神煞禁忌章。\n\n本站已托管完整视频，支持拖动进度与倍速。",
+   "file": "玉枢宝经/《玉樞經》實修心法第七課【沈痾痼疾詛咒冤牽章、消口舌唇吻章、土皇神煞禁忌章】.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/ys06.jpg",
+   "uploader": ""
+  },
+  {
+   "id": "ys07",
+   "title": "《玉樞經》實修心法第八課【求嗣息衛產難保嬰孩章、滅鳥妖蛇孽章、遣祟除妖滅邪巫魘禱章】",
+   "channelId": "yushu",
+   "category": "taoism",
+   "duration": 2703,
+   "views": 34700,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "玉枢经",
+    "实修心法",
+    "第八课"
+   ],
+   "description": "《玉枢经》实修心法第八课：求嗣息卫产难保婴孩章、灭鸟妖蛇孽章、遣祟除妖灭邪巫魇祷章。\n\n本站已托管完整视频，支持拖动进度与倍速。",
+   "file": "玉枢宝经/《玉樞經》實修心法第八課【求嗣息衛產難保嬰孩章、滅鳥妖蛇孽章、遣祟除妖滅邪巫魘禱章】.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/ys07.jpg",
+   "uploader": ""
+  },
+  {
+   "id": "ys08",
+   "title": "《玉樞經》實修心法第十課【瞻星禮斗章、聞經滅罪章、佩奉萃福人欽鬼畏章】",
+   "channelId": "yushu",
+   "category": "taoism",
+   "duration": 2942,
+   "views": 35989,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "玉枢经",
+    "实修心法",
+    "第十课"
+   ],
+   "description": "《玉枢经》实修心法第十课：瞻星礼斗章、闻经灭罪章、佩奉萃福人钦鬼畏章。\n\n本站已托管完整视频，支持拖动进度与倍速。",
+   "file": "玉枢宝经/《玉樞經》實修心法第十課【瞻星禮斗章、聞經滅罪章、佩奉萃福人欽鬼畏章】.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/ys08.jpg",
+   "uploader": ""
+  },
+  {
+   "id": "ys09",
+   "title": "《玉樞經》實修心法第十一課【雷法】",
+   "channelId": "yushu",
+   "category": "taoism",
+   "duration": 5897,
+   "views": 94571,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "玉枢经",
+    "实修心法",
+    "第十一课",
+    "雷法"
+   ],
+   "description": "《玉枢经》实修心法第十一课：雷法。\n\n本站已托管完整视频，支持拖动进度与倍速。",
+   "file": "玉枢宝经/《玉樞經》實修心法第十一課【雷法】.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/ys09.jpg",
+   "uploader": ""
+  },
+  {
+   "id": "ys10",
+   "title": "《九天應元雷聲普化天尊玉樞寶懺》（過懺）",
+   "channelId": "yushu",
+   "category": "taoism",
+   "duration": 3938,
+   "views": 98758,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "玉枢宝忏",
+    "九天应元雷声普化天尊",
+    "过忏",
+    "道教"
+   ],
+   "description": "《九天应元雷声普化天尊玉枢宝忏》过忏完整记录。\n\n本站已托管完整视频，支持拖动进度与倍速。",
+   "file": "玉枢宝经/《九天應元雷聲普化天尊玉樞寶懺》（過懺）.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/ys10.jpg",
+   "uploader": ""
+  },
+  {
+   "id": "sg01",
+   "title": "【悟真會公益講經】人為什麼會受苦？三官經揭開「賜福、赦罪、解厄」的真正含義｜道教正信｜三官經｜全真道｜龍門派｜西函道人",
+   "channelId": "sanguan",
+   "category": "taoism",
+   "duration": 757,
+   "views": 63733,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "三官经",
+    "赐福赦罪解厄",
+    "道教正信",
+    "西函道人"
+   ],
+   "description": "西函道人讲解人为什么受苦，以及《三官经》中赐福、赦罪、解厄的真正含义。\n\n本站已托管完整视频，支持拖动进度与倍速。",
+   "file": "三官经/【悟真會公益講經】人為什麼會受苦？三官經揭開「賜福、赦罪、解厄」的真正含義｜道教正信｜三官經｜全真道｜龍門派｜西函道人.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/sg01.jpg",
+   "uploader": ""
+  },
+  {
+   "id": "sg02",
+   "title": "【悟真會公益講經】三官經如何真正「赦罪」？從斋戒、誦經、懺悔到「拔除罪根」｜道教正信｜三官經｜三官大帝｜全真道｜龍門派｜西函道人",
+   "channelId": "sanguan",
+   "category": "taoism",
+   "duration": 697,
+   "views": 78205,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "三官经",
+    "赦罪",
+    "斋戒",
+    "忏悔",
+    "西函道人"
+   ],
+   "description": "从斋戒、诵经与忏悔入手，讲解《三官经》所说的赦罪与拔除罪根。\n\n本站已托管完整视频，支持拖动进度与倍速。",
+   "file": "三官经/【悟真會公益講經】三官經如何真正「赦罪」？從斋戒、誦經、懺悔到「拔除罪根」｜道教正信｜三官經｜三官大帝｜全真道｜龍門派｜西函道人.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/sg02.jpg",
+   "uploader": ""
+  },
+  {
+   "id": "sg03",
+   "title": "【悟真會公益講經】真正的懺悔是什麼，三官經揭開「出離心」與「消災解厄」的真義｜道教正信｜三官經｜三官大帝｜全真道｜龍門派｜西函道人",
+   "channelId": "sanguan",
+   "category": "taoism",
+   "duration": 733,
+   "views": 24855,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "三官经",
+    "忏悔",
+    "出离心",
+    "消灾解厄",
+    "西函道人"
+   ],
+   "description": "讲解《三官经》中真正的忏悔、出离心与消灾解厄的含义。\n\n本站已托管完整视频，支持拖动进度与倍速。",
+   "file": "三官经/【悟真會公益講經】真正的懺悔是什麼，三官經揭開「出離心」與「消災解厄」的真義｜道教正信｜三官經｜三官大帝｜全真道｜龍門派｜西函道人.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/sg03.jpg",
+   "uploader": ""
+  },
+  {
+   "id": "sg04",
+   "title": "【悟真會公益講經】地官怎麼赦罪？水官怎麼解厄？火官又掌管什麼？｜三官經｜道教正信｜宗教辨識｜全真道｜龍門派｜西函道人",
+   "channelId": "sanguan",
+   "category": "taoism",
+   "duration": 762,
+   "views": 52298,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "三官经",
+    "地官赦罪",
+    "水官解厄",
+    "道教正信",
+    "西函道人"
+   ],
+   "description": "辨析地官赦罪、水官解厄等《三官经》核心概念，并说明火官所掌。\n\n本站已托管完整视频，支持拖动进度与倍速。",
+   "file": "三官经/【悟真會公益講經】地官怎麼赦罪？水官怎麼解厄？火官又掌管什麼？｜三官經｜道教正信｜宗教辨識｜全真道｜龍門派｜西函道人.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/sg04.jpg",
+   "uploader": ""
+  },
+  {
+   "id": "sg05",
+   "title": "【悟真會公益講經】鬼道真的像人間一樣嗎？天官是怎麼賜福的？｜三官經｜道教生死觀｜宗教辨識｜全真道｜龍門派｜西函道人",
+   "channelId": "sanguan",
+   "category": "taoism",
+   "duration": 842,
+   "views": 92768,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "三官经",
+    "天官赐福",
+    "道教生死观",
+    "宗教辨识",
+    "西函道人"
+   ],
+   "description": "从《三官经》出发，讲解天官赐福与道教生死观，辨析对鬼道的常见想象。\n\n本站已托管完整视频，支持拖动进度与倍速。",
+   "file": "三官经/【悟真會公益講經】鬼道真的像人間一樣嗎？天官是怎麼賜福的？｜三官經｜道教生死觀｜宗教辨識｜全真道｜龍門派｜西函道人.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/sg05.jpg",
+   "uploader": ""
+  },
+  {
+   "id": "sg06",
+   "title": "【悟真會公益講經】七月真的「鬼門大開」嗎？道教經典揭開「鬼月」真相｜道教｜正信｜宗教辨識｜三官經｜中元節｜全真道｜龍門派｜西函道人",
+   "channelId": "sanguan",
+   "category": "taoism",
+   "duration": 906,
+   "views": 43044,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "三官经",
+    "中元节",
+    "鬼月",
+    "宗教辨识",
+    "西函道人"
+   ],
+   "description": "依据道教经典辨析七月鬼门大开等说法，说明中元节与《三官经》的正信内涵。\n\n本站已托管完整视频，支持拖动进度与倍速。",
+   "file": "三官经/【悟真會公益講經】七月真的「鬼門大開」嗎？道教經典揭開「鬼月」真相｜道教｜正信｜宗教辨識｜三官經｜中元節｜全真道｜龍門派｜西函道人.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/sg06.jpg",
+   "uploader": ""
+  },
+  {
+   "id": "sg07",
+   "title": "【悟真會公益講經】三官經圓滿篇：誦經真的能消災解厄嗎？從冤仇化解到「降福延生」｜三官寶號｜道教正信｜三官大帝｜三官經｜全真道｜龍門派｜西函道人",
+   "channelId": "sanguan",
+   "category": "taoism",
+   "duration": 670,
+   "views": 57009,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "三官经",
+    "圆满篇",
+    "三官宝号",
+    "降福延生",
+    "西函道人"
+   ],
+   "description": "《三官经》圆满篇：从诵经、冤仇化解讲到消灾解厄与降福延生。\n\n本站已托管完整视频，支持拖动进度与倍速。",
+   "file": "三官经/【悟真會公益講經】三官經圓滿篇：誦經真的能消災解厄嗎？從冤仇化解到「降福延生」｜三官寶號｜道教正信｜三官大帝｜三官經｜全真道｜龍門派｜西函道人.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/sg07.jpg",
+   "uploader": ""
+  },
+  {
+   "id": "cm01",
+   "title": "古筝名曲 · 笛子 · 放松冥想长时段",
+   "channelId": "music-classical-cn",
+   "category": "music",
+   "duration": 4965,
+   "views": 93794,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "古筝",
+    "笛子",
+    "民乐",
+    "冥想"
+   ],
+   "description": "本站自有素材·中国古典音乐。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/中国古典音乐/【Guzheng Traditional Music】好聽的中國古典音樂 笛子名曲 古箏音樂 放鬆心情 安靜音樂 瑜伽音樂 冥想音樂 深睡音樂 | Música Tradicional China.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/cm01.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "cm02",
+   "title": "中国古典音乐 · 古筝 / 琵琶 / 竹笛 / 二胡",
+   "channelId": "music-classical-cn",
+   "category": "music",
+   "duration": 42597,
+   "views": 43320,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "古筝",
+    "琵琶",
+    "竹笛",
+    "二胡"
+   ],
+   "description": "本站自有素材·中国古典音乐。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/中国古典音乐/Hermosa Musica Tradicional China -【古典音乐】超好聽的中國古典音樂 古箏、琵琶、竹笛、二胡 中國風純音樂的獨特韻味 - 古箏音樂 放鬆心情 安靜音樂 冥想音樂.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/cm02.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "cm03",
+   "title": "竹笛 · 古筝 · 二胡 器乐合辑",
+   "channelId": "music-classical-cn",
+   "category": "music",
+   "duration": 11703,
+   "views": 50177,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "竹笛",
+    "古筝",
+    "二胡",
+    "纯音乐"
+   ],
+   "description": "本站自有素材·中国古典音乐。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/中国古典音乐/Relaxing With Chinese Bamboo Flute, Guzheng, Erhu | Instrumental Music Collection.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/cm03.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "cm04",
+   "title": "北国之春 · 牡丹之歌 · 敖包相会 · 牧羊曲 · 蝴蝶泉边",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 1154,
+   "views": 71588,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "民歌",
+    "经典",
+    "草原"
+   ],
+   "description": "本站自有素材·流行情歌与现代华语歌曲。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/中国古典音乐/《北国之春》《牡丹之歌》《敖包相会》《牧羊曲》《蝴蝶泉边》.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/cm04.jpg?v=20261202",
+   "uploader": "玄音台"
+  },
+  {
+   "id": "cm05",
+   "title": "走天涯 · 西海情歌 · 卓玛 · 鸿雁 · 陪你一起看草原",
+   "channelId": "music-pop",
+   "category": "music",
+   "duration": 1478,
+   "views": 54741,
+   "publishedAt": "2026-12-02",
+   "tags": [
+    "民歌",
+    "草原",
+    "情歌"
+   ],
+   "description": "本站自有素材·流行情歌与现代华语歌曲。视频托管于本站存储桶，支持拖动进度与倍速。",
+   "file": "音乐/中国古典音乐/《走天涯》《西海情歌》《卓玛》《鸿雁》《陪你一起看草原》好听.mp4",
+   "sourceId": null,
+   "thumb": "assets/img/thumbs/cm05.jpg?v=20261202",
+   "uploader": "玄音台"
+  }
+ ],
+ "playlists": [
+  {
+   "id": "pl-quiet",
+   "title": "静心时刻 · 五首",
+   "desc": "从雨声到古琴，五段适合阅读、写作与入睡的声音。建议顺序播放，音量中等。",
+   "category": "music",
+   "channelId": "shanjian",
+   "videoIds": [
+    "v03",
+    "v02",
+    "v01",
+    "v04",
+    "v05"
+   ]
+  },
+  {
+   "id": "pl-longnight",
+   "title": "长夜静听 · 四小时",
+   "desc": "四条长时段录音，总长约四小时。适合整夜背景播放，建议开启定时关闭。",
+   "category": "music",
+   "channelId": "shanjian",
+   "videoIds": [
+    "v03",
+    "v14",
+    "v02",
+    "v10"
+   ]
+  },
+  {
+   "id": "pl-taoist-day",
+   "title": "道观一日 · 从早课到晚课",
+   "desc": "按一天的时间线排列：早课、经韵、乐器、太极配乐与科仪记录。想了解道乐结构，可从这里入门。",
+   "category": "taoism",
+   "channelId": "baiyun",
+   "videoIds": [
+    "v07",
+    "v08",
+    "v12",
+    "v10",
+    "v11",
+    "v09"
+   ]
+  },
+  {
+   "id": "pl-chant",
+   "title": "梵呗入门 · 五课",
+   "desc": "从《炉香赞》的仪轨结构，到《心经》《大悲咒》的诵持，再到禅坐引导。按顺序听，理解汉传佛教的日常。",
+   "category": "buddhism",
+   "channelId": "lingyan",
+   "videoIds": [
+    "v16",
+    "v13",
+    "v14",
+    "v15",
+    "v17"
+   ]
+  },
+  {
+   "id": "pl-bazi-course",
+   "title": "子平入门六讲（按学习顺序）",
+   "desc": "刻意不按发布时间排序：先会排盘，再认干支，然后才是十神、大运与调候。六讲看完，能独立读完一张命盘的结构。",
+   "category": "bazi",
+   "channelId": "ziping",
+   "videoIds": [
+    "v23",
+    "v19",
+    "v22",
+    "v20",
+    "v21",
+    "v24"
+   ]
+  },
+  {
+   "id": "pl-dizang-sutra",
+   "title": "地藏菩萨本愿经 · 十三品全",
+   "desc": "按品次顺序完整听闻《地藏菩萨本愿经》，共十三品、约八十分钟。建议从第一品依次听，不要跳品。",
+   "category": "buddhism",
+   "channelId": "dizang",
+   "videoIds": [
+    "dz01",
+    "dz02",
+    "dz03",
+    "dz04",
+    "dz05",
+    "dz06",
+    "dz07",
+    "dz08",
+    "dz09",
+    "dz10",
+    "dz11",
+    "dz12",
+    "dz13"
+   ]
+  },
+  {
+   "id": "pl-rebirth-mantra",
+   "title": "往生咒 · 功德利益",
+   "desc": "《拔一切业障根本得生净土陀罗尼》讲解。4K 画质，可作为了解此咒的入门。",
+   "category": "buddhism",
+   "channelId": "dizang",
+   "videoIds": [
+    "ws01"
+   ]
+  },
+  {
+   "id": "pl-yushu-leifa",
+   "title": "玉枢宝经 · 雷法实修",
+   "desc": "《玉枢宝经》导论、《龙门心法》相关讲解、实修心法课程与《玉枢宝忏》过忏，共 10 集。按建议顺序排列，可自动连播。",
+   "category": "taoism",
+   "channelId": "yushu",
+   "videoIds": [
+    "ys01",
+    "ys02",
+    "ys03",
+    "ys04",
+    "ys05",
+    "ys06",
+    "ys07",
+    "ys08",
+    "ys09",
+    "ys10"
+   ]
+  },
+  {
+   "id": "pl-sanguan",
+   "title": "三官经 · 赐福赦罪解厄",
+   "desc": "悟真会公益讲经《三官经》系列，共 7 讲。从受苦的根源、真正的忏悔，到天官赐福、地官赦罪、水官解厄，按讲次排列。",
+   "category": "taoism",
+   "channelId": "sanguan",
+   "videoIds": [
+    "sg01",
+    "sg02",
+    "sg03",
+    "sg04",
+    "sg05",
+    "sg06",
+    "sg07"
+   ]
+  },
+  {
+   "id": "pl-pop-love",
+   "title": "流行情歌精选 · 三十四首",
+   "desc": "本站自有素材·流行情歌与现代华语歌曲。涵盖流行抒情、R&B 改编、网络热歌，适合日常听歌与心情切换。支持拖动进度与倍速。",
+   "category": "music",
+   "channelId": "music-pop",
+   "videoIds": [
+    "r2m01",
+    "r2m02",
+    "r2m03",
+    "r2m04",
+    "r2m05",
+    "r2m06",
+    "r2m07",
+    "r2m08",
+    "r2m09",
+    "r2m10",
+    "r2m11",
+    "r2m12",
+    "r2m13",
+    "r2m14",
+    "r2m15",
+    "r2m16",
+    "r2m17",
+    "r2m18",
+    "r2m19",
+    "r2m20",
+    "r2m21",
+    "r2m22",
+    "r2m23",
+    "r2m24",
+    "r2m25",
+    "r2m26",
+    "r2m27",
+    "r2m28",
+    "r2m29",
+    "r2m30",
+    "r2m31",
+    "cm04",
+    "cm05",
+    "r2m43"
+   ]
+  },
+  {
+   "id": "pl-classic-gold",
+   "title": "经典老歌金集 · 八首",
+   "desc": "本站自有素材·华语经典老歌与脍炙人口的金曲。适合怀旧与温故知新。支持拖动进度与倍速。",
+   "category": "music",
+   "channelId": "music-classic",
+   "videoIds": [
+    "r2m32",
+    "r2m33",
+    "r2m34",
+    "r2m35",
+    "r2m36",
+    "r2m37",
+    "r2m38",
+    "r2m39"
+   ]
+  },
+  {
+   "id": "pl-healing-sleep",
+   "title": "治愈助眠 · 一首",
+   "desc": "本站自有素材·温柔治愈系音乐，适合放松、冥想与助眠。支持拖动进度与倍速。",
+   "category": "music",
+   "channelId": "music-healing",
+   "videoIds": [
+    "r2m40"
+   ]
+  },
+  {
+   "id": "pl-ost-movies",
+   "title": "影视原声 · 一首",
+   "desc": "本站自有素材·影视剧配乐与主题曲。支持拖动进度与倍速。",
+   "category": "music",
+   "channelId": "music-ost",
+   "videoIds": [
+    "r2m41"
+   ]
+  },
+  {
+   "id": "pl-western-songs",
+   "title": "西洋歌曲 · 一首",
+   "desc": "本站自有素材·欧美流行歌曲。支持拖动进度与倍速。",
+   "category": "music",
+   "channelId": "music-western",
+   "videoIds": [
+    "r2m42"
+   ]
+  },
+  {
+   "id": "pl-music-all",
+   "title": "本站音乐全集 · 四十八首",
+   "desc": "本站自有素材·所有音乐视频的完整合集，按分类顺序排列。支持拖动进度与倍速。",
+   "category": "music",
+   "channelId": "music-pop",
+   "videoIds": [
+    "r2m01",
+    "r2m02",
+    "r2m03",
+    "r2m04",
+    "r2m05",
+    "r2m06",
+    "r2m07",
+    "r2m08",
+    "r2m09",
+    "r2m10",
+    "r2m11",
+    "r2m12",
+    "r2m13",
+    "r2m14",
+    "r2m15",
+    "r2m16",
+    "r2m17",
+    "r2m18",
+    "r2m19",
+    "r2m20",
+    "r2m21",
+    "r2m22",
+    "r2m23",
+    "r2m24",
+    "r2m25",
+    "r2m26",
+    "r2m27",
+    "r2m28",
+    "r2m29",
+    "r2m30",
+    "r2m31",
+    "r2m32",
+    "r2m33",
+    "r2m34",
+    "r2m35",
+    "r2m36",
+    "r2m37",
+    "r2m38",
+    "r2m39",
+    "r2m40",
+    "r2m41",
+    "r2m42",
+    "r2m43",
+    "cm01",
+    "cm02",
+    "cm03",
+    "cm04",
+    "cm05"
+   ]
+  },
+  {
+   "id": "pl-classical-cn",
+   "title": "中国古典音乐 · 三部",
+   "desc": "本站自有素材·中国古典音乐与民乐长时段合辑。支持拖动进度与倍速。",
+   "category": "music",
+   "channelId": "music-classical-cn",
+   "videoIds": [
+    "cm01",
+    "cm02",
+    "cm03"
+   ]
+  }
+ ]
+}
