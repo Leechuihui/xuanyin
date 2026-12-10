@@ -18,8 +18,8 @@ A native iOS music & video app for traditional Chinese culture — Taoist chant,
 
 | 平台 / Platform | 安装包 / Installer | 说明 / Notes |
 |---|---|---|
-| **iOS** | [XUANYIN-1.1-ios.ipa](https://github.com/Leechuihui/xuanyin/releases/download/v1.1/XUANYIN-1.1-ios.ipa) | 原生 SwiftUI 应用，需侧载 / Native SwiftUI app, sideload required |
-| **Android** | [XUANYIN-1.1-android.apk](https://github.com/Leechuihui/xuanyin/releases/download/v1.1/XUANYIN-1.1-android.apk) | 原生 Kotlin + Compose，直接安装 / Native Kotlin + Compose, install directly |
+| **iOS** | [XUANYIN-1.2-ios.ipa](https://github.com/Leechuihui/xuanyin/releases/download/v1.2/XUANYIN-1.2-ios.ipa) | 原生 SwiftUI 应用，需侧载 / Native SwiftUI app, sideload required |
+| **Android** | [XUANYIN-1.2-android.apk](https://github.com/Leechuihui/xuanyin/releases/download/v1.2/XUANYIN-1.2-android.apk) | 原生 Kotlin + Compose，直接安装 / Native Kotlin + Compose, install directly |
 
 全部版本见 [Releases](https://github.com/Leechuihui/xuanyin/releases)。See all builds in [Releases](https://github.com/Leechuihui/xuanyin/releases).
 
