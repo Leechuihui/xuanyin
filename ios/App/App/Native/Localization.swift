@@ -89,6 +89,8 @@ extension Localizer {
     ]
 
     static let zh: [String: String] = [
+        "player.noAudio": "该曲目暂无音频",
+        "player.noAudioHint": "此曲目未托管音频文件，可在 YouTube 收听。",
         "settings.media": "媒体服务器",
         "settings.mediaSave": "保存",
         "settings.mediaSaved": "已保存",
@@ -246,6 +248,8 @@ extension Localizer {
     ]
 
     static let en: [String: String] = [
+        "player.noAudio": "No audio for this track",
+        "player.noAudioHint": "This track has no hosted audio file. Listen on YouTube instead.",
         "settings.media": "Media server",
         "settings.mediaSave": "Save",
         "settings.mediaSaved": "Saved",
@@ -403,6 +407,8 @@ extension Localizer {
     ]
 
     static let es: [String: String] = [
+        "player.noAudio": "Sin audio para esta pista",
+        "player.noAudioHint": "Esta pista no tiene archivo de audio. Escúchala en YouTube.",
         "settings.media": "Servidor multimedia",
         "settings.mediaSave": "Guardar",
         "settings.mediaSaved": "Guardado",
@@ -560,6 +566,8 @@ extension Localizer {
     ]
 
     static let ru: [String: String] = [
+        "player.noAudio": "Нет аудио для этого трека",
+        "player.noAudioHint": "Для этого трека нет аудиофайла. Слушайте на YouTube.",
         "settings.media": "Медиасервер",
         "settings.mediaSave": "Сохранить",
         "settings.mediaSaved": "Сохранено",
@@ -717,6 +725,8 @@ extension Localizer {
     ]
 
     static let ja: [String: String] = [
+        "player.noAudio": "この曲に音声がありません",
+        "player.noAudioHint": "この曲には音声ファイルがありません。YouTube でお聴きください。",
         "settings.media": "メディアサーバー",
         "settings.mediaSave": "保存",
         "settings.mediaSaved": "保存しました",
@@ -874,6 +884,8 @@ extension Localizer {
     ]
 
     static let fr: [String: String] = [
+        "player.noAudio": "Pas d'audio pour ce titre",
+        "player.noAudioHint": "Ce titre n'a pas de fichier audio. Écoutez-le sur YouTube.",
         "settings.media": "Serveur multimédia",
         "settings.mediaSave": "Enregistrer",
         "settings.mediaSaved": "Enregistré",

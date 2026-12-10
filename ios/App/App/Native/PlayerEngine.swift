@@ -16,6 +16,8 @@ final class PlayerEngine: ObservableObject {
     @Published var isExpanded = false
     @Published var repeatMode: RepeatMode = .off
     @Published var isShuffled = false
+    /// Set when the tapped track has no hosted audio file.
+    @Published var unavailable: Video?
     @Published var volume: Float = 1.0 {
         didSet { player.volume = volume }
     }
@@ -84,11 +86,14 @@ final class PlayerEngine: ObservableObject {
         duration = Double(video.duration)
 
         guard let url = video.streamURL else {
-            // No hosted file — hand off to YouTube.
+            // No hosted audio for this track: tell the UI so it can offer the
+            // public YouTube page instead of appearing to do nothing.
             isPlaying = false
+            unavailable = video
             updateNowPlaying()
             return
         }
+        unavailable = nil
 
         let item = AVPlayerItem(url: url)
         item.preferredForwardBufferDuration = 5

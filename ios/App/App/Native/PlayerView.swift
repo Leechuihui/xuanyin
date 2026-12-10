@@ -40,6 +40,10 @@ struct PlayerView: View {
                         .clipped()
                         .padding(.top, 8)
 
+                    if let missing = player.unavailable {
+                        unavailableBanner(missing)
+                    }
+
                     titleBlock
                     timeline
                     transport
@@ -63,6 +67,39 @@ struct PlayerView: View {
         .sheet(isPresented: $showLyrics) {
             if let v = video { LyricsSheet(video: v) }
         }
+    }
+
+    /// Shown when the tapped track has no hosted audio file.
+    private func unavailableBanner(_ video: Video) -> some View {
+        VStack(spacing: 8) {
+            Label(L("player.noAudio"), systemImage: "exclamationmark.triangle.fill")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(YTM.violetBright)
+
+            Text(L("player.noAudioHint"))
+                .font(.system(size: 11))
+                .foregroundStyle(YTM.textDim)
+                .multilineTextAlignment(.center)
+
+            if let yt = video.youtubeURL {
+                Link(destination: yt) {
+                    HStack(spacing: 5) {
+                        Image(systemName: "play.rectangle.fill")
+                        Text(L("player.openInYouTube"))
+                    }
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(YTM.onAccent)
+                    .padding(.horizontal, 14)
+                    .frame(height: 30)
+                    .background(YTM.violet, in: Capsule())
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 10)
+        .padding(.horizontal, 12)
+        .background(YTM.surface.opacity(0.85), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .padding(.top, 8)
     }
 
     // MARK: - Stage

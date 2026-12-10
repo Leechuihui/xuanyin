@@ -135,13 +135,18 @@ final class ContentStore: ObservableObject {
     func playlistVideos(_ p: Playlist) -> [Video] { p.videoIds.compactMap { video($0) } }
 
     /// Home feed rows, YouTube Music style.
+    /// Tracks that can actually be streamed right now.
+    var playable: [Video] { videos.filter { $0.streamURL != nil } }
+
     var homeRows: [(String, [Video])] {
         var rows: [(String, [Video])] = []
-        let featured = videos.filter { $0.views > 200_000 }
+        // Only surface playable tracks so tapping a card always starts audio.
+        let pool = playable.isEmpty ? videos : playable
+        let featured = pool.filter { $0.views > 200_000 }
         if !featured.isEmpty { rows.append(("为你推荐", Array(featured.prefix(12)))) }
-        rows.append(("快速选择", Array(videos.prefix(12))))
+        rows.append(("快速选择", Array(pool.prefix(12))))
         for cat in categories {
-            let list = videos(in: cat.id)
+            let list = pool.filter { $0.category == cat.id }
             if !list.isEmpty { rows.append((cat.name, Array(list.prefix(12)))) }
         }
         return rows
