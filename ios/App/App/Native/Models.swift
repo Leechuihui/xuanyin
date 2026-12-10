@@ -80,9 +80,14 @@ extension Video {
         return URL(string: "https://www.youtube.com/watch?v=\(sourceId)")
     }
 
-    /// Thumbnails come from YouTube's public image CDN only.
+    /// Absolute thumbnail URL. Relative paths are resolved against the media
+    /// server when one is configured; otherwise YouTube's public CDN is used.
     var thumbURL: URL? {
-        if let thumb, thumb.hasPrefix("http") { return URL(string: thumb) }
+        if let thumb, !thumb.isEmpty {
+            if thumb.hasPrefix("http") { return URL(string: thumb) }
+            let base = MediaConfig.base
+            if !base.isEmpty { return URL(string: base + "/" + thumb) }
+        }
         if let sourceId { return URL(string: "https://i.ytimg.com/vi/\(sourceId)/hqdefault.jpg") }
         return nil
     }

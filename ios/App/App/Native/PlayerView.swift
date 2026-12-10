@@ -23,26 +23,34 @@ struct PlayerView: View {
     }
 
     var body: some View {
-        ZStack {
-            background
-            VStack(spacing: 0) {
-                topBar
-                    .frame(height: 44)
+        GeometryReader { geo in
+            // Artwork takes a fixed share of the screen; the controls sit
+            // directly beneath it and the leftover space goes to the bottom,
+            // so there is never a gap in the middle.
+            let artSide = min(geo.size.width - 40, geo.size.height * 0.42)
 
-                // The stage absorbs all leftover height, so there is never a
-                // dead gap between the artwork and the controls.
-                stage
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .clipped()
+            ZStack {
+                background
+                VStack(spacing: 0) {
+                    topBar
+                        .frame(height: 44)
 
-                titleBlock
-                timeline
-                transport
-                actionBar
+                    stage
+                        .frame(width: artSide, height: artSide)
+                        .clipped()
+                        .padding(.top, 8)
+
+                    titleBlock
+                    timeline
+                    transport
+                    actionBar
+
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 8)
+                .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 4)
-            .padding(.bottom, 8)
         }
         .background(YTM.bg)
         .presentationDetents([.large])
@@ -74,7 +82,6 @@ struct PlayerView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         .shadow(color: .black.opacity(0.55), radius: 22, y: 10)
-        .padding(.vertical, 8)
     }
 
     private var background: some View {
