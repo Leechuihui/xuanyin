@@ -30,3 +30,4 @@ DerivedData/
 
 # Local media server default — never commit
 ios/App/App/Native/MediaDefaults.plist
+android/app/src/main/assets/media_defaults.properties
