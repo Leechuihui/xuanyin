@@ -2,10 +2,9 @@ import SwiftUI
 
 /// YouTube Music "Library" tab: playlists, channels, downloads.
 struct LibraryView: View {
-    @EnvironmentObject private var store: ContentStore
-    @EnvironmentObject private var player: PlayerEngine
-    @EnvironmentObject private var api: APIClient
-    @State private var showPlayer = false
+    @ObservedObject private var store = ContentStore.shared
+    @ObservedObject private var player = PlayerEngine.shared
+    @ObservedObject private var api = APIClient.shared
     @State private var showFavorites = false
     @State private var showHistory = false
     @State private var showNotifications = false
@@ -51,8 +50,7 @@ struct LibraryView: View {
         }
         .background(YTM.bg)
         .scrollIndicators(.hidden)
-        .sheet(isPresented: $showPlayer) { PlayerView() }
-        .sheet(isPresented: $showFavorites) { FavoritesView() }
+                .sheet(isPresented: $showFavorites) { FavoritesView() }
         .sheet(isPresented: $showHistory) { HistoryView() }
         .sheet(isPresented: $showNotifications) { NotificationsView() }
         .sheet(item: $selectedPlaylist) { PlaylistDetailView(playlist: $0) }
@@ -127,7 +125,7 @@ struct LibraryView: View {
 
 struct PlaylistRow: View {
     let playlist: Playlist
-    @EnvironmentObject private var store: ContentStore
+    @ObservedObject private var store = ContentStore.shared
 
     var body: some View {
         HStack(spacing: 12) {

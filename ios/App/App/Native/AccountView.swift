@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Login / register sheet, matching the site's account flow.
 struct AuthSheet: View {
-    @EnvironmentObject private var api: APIClient
+    @ObservedObject private var api = APIClient.shared
     @Environment(\.dismiss) private var dismiss
 
     @State private var mode: Mode = .login
@@ -133,7 +133,7 @@ struct AuthSheet: View {
 
 /// Profile screen: account info, counts, sign out.
 struct AccountView: View {
-    @EnvironmentObject private var api: APIClient
+    @ObservedObject private var api = APIClient.shared
     @Environment(\.dismiss) private var dismiss
     @State private var showAuth = false
     @State private var confirmLogout = false

@@ -2,11 +2,10 @@ import SwiftUI
 
 /// YouTube Music home: greeting header, filter chips, then horizontal shelves.
 struct HomeView: View {
-    @EnvironmentObject private var store: ContentStore
-    @EnvironmentObject private var player: PlayerEngine
-    @EnvironmentObject private var api: APIClient
+    @ObservedObject private var store = ContentStore.shared
+    @ObservedObject private var player = PlayerEngine.shared
+    @ObservedObject private var api = APIClient.shared
     @State private var selectedCategory: String? = nil
-    @State private var showPlayer = false
     @State private var showAccount = false
 
     private var rows: [(String, [Video])] {
@@ -25,7 +24,7 @@ struct HomeView: View {
                 ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
                     ShelfRow(title: row.0, videos: row.1) { video in
                         player.play(video, queue: row.1)
-                        showPlayer = true
+                        PlayerPresenter.shared.present()
                     }
                 }
                 Color.clear.frame(height: 24)
@@ -33,8 +32,7 @@ struct HomeView: View {
         }
         .background(YTM.bg)
         .scrollIndicators(.hidden)
-        .sheet(isPresented: $showPlayer) { PlayerView() }
-        .sheet(isPresented: $showAccount) { AccountView() }
+                .sheet(isPresented: $showAccount) { AccountView() }
     }
 
     private var header: some View {

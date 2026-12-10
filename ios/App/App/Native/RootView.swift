@@ -36,7 +36,9 @@ enum Tab: Int, CaseIterable {
 
 /// Root shell: content area + mini player + bottom tab bar, all in one fixed stack.
 struct RootView: View {
-    @EnvironmentObject private var player: PlayerEngine
+    // Deliberately does NOT observe PlayerEngine: it publishes position twice a
+    // second, and a view that re-renders that often cancels its own sheet.
+    @ObservedObject private var presenter = PlayerPresenter.shared
     @State private var tab: Tab = RootView.initialTab()
 
     /// Supports `-xyTab home|explore|library|search|settings` for screenshots and UI tests.
@@ -53,23 +55,35 @@ struct RootView: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            ZStack {
-                switch tab {
-                case .home: HomeView()
-                case .explore: ExploreView()
-                case .library: LibraryView()
-                case .search: SearchView()
-                case .settings: SettingsView()
+        ZStack {
+            VStack(spacing: 0) {
+                ZStack {
+                    switch tab {
+                    case .home: HomeView()
+                    case .explore: ExploreView()
+                    case .library: LibraryView()
+                    case .search: SearchView()
+                    case .settings: SettingsView()
+                    }
                 }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-            MiniPlayer()
-            tabBar
+                MiniPlayer()
+                tabBar
+            }
+            .background(YTM.bg)
+            .ignoresSafeArea(.keyboard, edges: .bottom)
+
+            // The player is an overlay, not a sheet. A sheet attached to a view
+            // that re-renders twice a second (the player publishes position)
+            // gets cancelled before it can appear.
+            if presenter.isPresented {
+                PlayerView()
+                    .transition(.move(edge: .bottom))
+                    .zIndex(1)
+            }
         }
-        .background(YTM.bg)
-        .ignoresSafeArea(.keyboard, edges: .bottom)
+        .animation(.easeOut(duration: 0.22), value: presenter.isPresented)
     }
 
     private var tabBar: some View {

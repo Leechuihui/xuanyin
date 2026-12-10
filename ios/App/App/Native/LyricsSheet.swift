@@ -4,7 +4,7 @@ import SwiftUI
 /// shows the track description plus any bracketed lines as lyric-style text.
 struct LyricsSheet: View {
     let video: Video
-    @EnvironmentObject private var store: ContentStore
+    @ObservedObject private var store = ContentStore.shared
     @Environment(\.dismiss) private var dismiss
 
     private var lines: [String] {

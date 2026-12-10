@@ -2,9 +2,8 @@ import SwiftUI
 
 /// YouTube Music "Explore" tab: mood/genre tiles plus new-release shelves.
 struct ExploreView: View {
-    @EnvironmentObject private var store: ContentStore
-    @EnvironmentObject private var player: PlayerEngine
-    @State private var showPlayer = false
+    @ObservedObject private var store = ContentStore.shared
+    @ObservedObject private var player = PlayerEngine.shared
 
     private let moods: [(String, String)] = [
         ("explore.mood.quiet", "leaf"), ("explore.mood.sleep", "moon.zzz"),
@@ -30,7 +29,7 @@ struct ExploreView: View {
                     if !list.isEmpty {
                         ShelfRow(title: cat.name, videos: Array(list.prefix(12))) { video in
                             player.play(video, queue: list)
-                            showPlayer = true
+                            PlayerPresenter.shared.present()
                         }
                     }
                 }
@@ -40,8 +39,7 @@ struct ExploreView: View {
         }
         .background(YTM.bg)
         .scrollIndicators(.hidden)
-        .sheet(isPresented: $showPlayer) { PlayerView() }
-    }
+            }
 
     private var moodGrid: some View {
         LazyVGrid(

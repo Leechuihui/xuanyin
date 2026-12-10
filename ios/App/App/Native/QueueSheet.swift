@@ -2,8 +2,8 @@ import SwiftUI
 
 /// Play queue / playlist for the current playback session.
 struct QueueSheet: View {
-    @EnvironmentObject private var player: PlayerEngine
-    @EnvironmentObject private var store: ContentStore
+    @ObservedObject private var player = PlayerEngine.shared
+    @ObservedObject private var store = ContentStore.shared
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {

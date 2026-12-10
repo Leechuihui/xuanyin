@@ -2,9 +2,8 @@ import SwiftUI
 
 /// YouTube Music mini player: sits directly above the tab bar, tap to expand.
 struct MiniPlayer: View {
-    @EnvironmentObject private var player: PlayerEngine
-    @EnvironmentObject private var store: ContentStore
-    @State private var showPlayer = false
+    @ObservedObject private var player = PlayerEngine.shared
+    @ObservedObject private var store = ContentStore.shared
 
     var body: some View {
         if let video = player.current {
@@ -48,9 +47,8 @@ struct MiniPlayer: View {
             }
             .background(YTM.surface)
             .contentShape(Rectangle())
-            .onTapGesture { showPlayer = true }
-            .sheet(isPresented: $showPlayer) { PlayerView() }
-        }
+            .onTapGesture { PlayerPresenter.shared.present() }
+                    }
     }
 
     private var progressLine: some View {

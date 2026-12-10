@@ -2,10 +2,9 @@ import SwiftUI
 
 /// YouTube Music search: big title, search field, then results list.
 struct SearchView: View {
-    @EnvironmentObject private var store: ContentStore
-    @EnvironmentObject private var player: PlayerEngine
+    @ObservedObject private var store = ContentStore.shared
+    @ObservedObject private var player = PlayerEngine.shared
     @State private var query = ""
-    @State private var showPlayer = false
 
     private var results: [Video] {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -43,7 +42,7 @@ struct SearchView: View {
                     ForEach(results) { video in
                         Button {
                             player.play(video, queue: results)
-                            showPlayer = true
+                            PlayerPresenter.shared.present()
                         } label: {
                             VideoListRow(video: video)
                         }
@@ -56,8 +55,7 @@ struct SearchView: View {
         }
         .background(YTM.bg)
         .scrollIndicators(.hidden)
-        .sheet(isPresented: $showPlayer) { PlayerView() }
-    }
+            }
 
     private var searchField: some View {
         HStack(spacing: 10) {
@@ -117,7 +115,7 @@ struct SearchView: View {
 /// Compact horizontal row used in search results and queue lists.
 struct VideoListRow: View {
     let video: Video
-    @EnvironmentObject private var store: ContentStore
+    @ObservedObject private var store = ContentStore.shared
 
     var body: some View {
         HStack(spacing: 12) {

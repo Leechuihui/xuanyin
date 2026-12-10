@@ -3,9 +3,9 @@ import AVFoundation
 
 /// Full settings screen: playback, audio, appearance, language, storage, account, about.
 struct SettingsView: View {
-    @EnvironmentObject private var player: PlayerEngine
-    @EnvironmentObject private var api: APIClient
-    @EnvironmentObject private var localizer: Localizer
+    @ObservedObject private var player = PlayerEngine.shared
+    @ObservedObject private var api = APIClient.shared
+    @ObservedObject private var localizer = Localizer.shared
 
     @AppStorage("xy.autoplay") private var autoplay = true
     @AppStorage("xy.backgroundAudio") private var backgroundAudio = true

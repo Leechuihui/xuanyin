@@ -1,37 +1,33 @@
 import SwiftUI
 
 /// Native SwiftUI shell — YouTube Music layout, 玄音台 content.
+///
+/// Views read the shared singletons directly, so sheets and full-screen covers
+/// always have their dependencies without relying on environment propagation.
+/// This root deliberately does **not** observe `PlayerEngine`: the player
+/// publishes its position twice a second, and a root that re-renders that often
+/// cancels any sheet it presents.
 struct XuanYinApp: View {
-    @StateObject private var store = ContentStore.shared
-    @StateObject private var player = PlayerEngine.shared
-    @StateObject private var api = APIClient.shared
-    @StateObject private var localizer = Localizer.shared
+    @ObservedObject private var presenter = PlayerPresenter.shared
 
-    /// Screenshot / UI-test hook: `XY_DEMO_PLAYER=1` renders the player directly.
+    /// Screenshot / UI-test hook: `XY_DEMO_PLAYER=1` opens the player directly.
     private var isDemoPlayer: Bool {
         ProcessInfo.processInfo.environment["XY_DEMO_PLAYER"] == "1"
             || ProcessInfo.processInfo.arguments.contains("-xyDemoPlayer")
     }
 
     var body: some View {
-        Group {
-            if isDemoPlayer {
-                PlayerView()
-            } else {
-                RootView()
+        RootView()
+            .preferredColorScheme(.dark)
+            .tint(YTM.violet)
+            .task {
+                if isDemoPlayer,
+                   let v = ContentStore.shared.videos.first(where: { $0.file != nil }) {
+                    PlayerEngine.shared.play(v, queue: Array(ContentStore.shared.videos.prefix(6)))
+                    try? await Task.sleep(nanoseconds: 900_000_000)
+                    presenter.present()
+                }
+                await APIClient.shared.refresh()
             }
-        }
-        .environmentObject(store)
-        .environmentObject(player)
-        .environmentObject(api)
-        .environmentObject(localizer)
-        .preferredColorScheme(.dark)
-        .tint(YTM.violet)
-        .task {
-            if isDemoPlayer, let v = store.videos.first(where: { $0.file != nil }) {
-                player.play(v, queue: Array(store.videos.prefix(6)))
-            }
-            await api.refresh()
-        }
     }
 }

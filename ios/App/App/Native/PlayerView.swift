@@ -1,13 +1,13 @@
 import SwiftUI
 import AVFoundation
 
-/// Now-playing screen. Every row has an explicit height so the controls can
-/// never be compressed or pushed off-screen; only the stage flexes.
+/// Now-playing screen. Plain vertical layout with fixed-size controls so it
+/// renders reliably whether presented as an overlay or a sheet.
 struct PlayerView: View {
-    @EnvironmentObject private var player: PlayerEngine
-    @EnvironmentObject private var store: ContentStore
-    @EnvironmentObject private var api: APIClient
-    @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var player = PlayerEngine.shared
+    @ObservedObject private var store = ContentStore.shared
+    @ObservedObject private var api = APIClient.shared
+    @ObservedObject private var presenter = PlayerPresenter.shared
 
     @State private var scrubbing = false
     @State private var scrubValue: Double = 0
@@ -24,21 +24,21 @@ struct PlayerView: View {
 
     var body: some View {
         GeometryReader { geo in
-            // Artwork takes a fixed share of the screen; the controls sit
-            // directly beneath it and the leftover space goes to the bottom,
-            // so there is never a gap in the middle.
-            let artSide = min(geo.size.width - 40, geo.size.height * 0.42)
+            // Artwork takes the largest square that still leaves room for the
+            // controls, so the screen is filled without ever overflowing.
+            let art = max(120, min(geo.size.width - 40, geo.size.height * 0.40))
 
             ZStack {
-                background
+                Color.black.ignoresSafeArea()
+
                 VStack(spacing: 0) {
                     topBar
-                        .frame(height: 44)
 
-                    stage
-                        .frame(width: artSide, height: artSide)
-                        .clipped()
-                        .padding(.top, 8)
+                    Spacer(minLength: 8)
+
+                    artwork(size: art)
+
+                    Spacer(minLength: 8)
 
                     if let missing = player.unavailable {
                         unavailableBanner(missing)
@@ -48,18 +48,11 @@ struct PlayerView: View {
                     timeline
                     transport
                     actionBar
-
-                    Spacer(minLength: 0)
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 8)
-                .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
             }
         }
-        .background(YTM.bg)
-        .presentationDetents([.large])
-        .presentationDragIndicator(.visible)
-        .presentationCornerRadius(24)
         .sheet(isPresented: $showComments) {
             if let id = video?.id { CommentsSheet(videoId: id) }
         }
@@ -69,87 +62,33 @@ struct PlayerView: View {
         }
     }
 
-    /// Shown when the tapped track has no hosted audio file.
-    private func unavailableBanner(_ video: Video) -> some View {
-        VStack(spacing: 8) {
-            Label(L("player.noAudio"), systemImage: "exclamationmark.triangle.fill")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(YTM.violetBright)
+    // MARK: - Artwork
 
-            Text(L("player.noAudioHint"))
-                .font(.system(size: 11))
-                .foregroundStyle(YTM.textDim)
-                .multilineTextAlignment(.center)
-
-            if let yt = video.youtubeURL {
-                Link(destination: yt) {
-                    HStack(spacing: 5) {
-                        Image(systemName: "play.rectangle.fill")
-                        Text(L("player.openInYouTube"))
-                    }
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(YTM.onAccent)
-                    .padding(.horizontal, 14)
-                    .frame(height: 30)
-                    .background(YTM.violet, in: Capsule())
-                }
-            }
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 10)
-        .padding(.horizontal, 12)
-        .background(YTM.surface.opacity(0.85), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .padding(.top, 8)
-    }
-
-    // MARK: - Stage
-
-    private var stage: some View {
+    private func artwork(size: CGFloat) -> some View {
         AsyncImage(url: video?.thumbURL) { phase in
             if let image = phase.image {
-                image.resizable().scaledToFit()
+                image.resizable().scaledToFill()
             } else if phase.error != nil {
                 Image(systemName: "music.note")
-                    .font(.system(size: 44))
+                    .font(.system(size: 56))
                     .foregroundStyle(YTM.textFaint)
             } else {
                 ProgressView().tint(YTM.textFaint)
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .frame(width: size, height: size)
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .shadow(color: .black.opacity(0.55), radius: 22, y: 10)
-    }
-
-    private var background: some View {
-        ZStack {
-            YTM.bg
-            if let url = video?.thumbURL {
-                AsyncImage(url: url) { phase in
-                    if let image = phase.image {
-                        image.resizable().scaledToFill()
-                            .blur(radius: 60)
-                            .opacity(0.32)
-                    }
-                }
-                .ignoresSafeArea()
-            }
-            LinearGradient(
-                colors: [.black.opacity(0.3), .black.opacity(0.85), YTM.bg],
-                startPoint: .top, endPoint: .bottom
-            )
-            .ignoresSafeArea()
-        }
+        .shadow(color: .black.opacity(0.5), radius: 20, y: 8)
     }
 
     // MARK: - Top bar
 
     private var topBar: some View {
         HStack {
-            Button { dismiss() } label: {
+            Button { presenter.dismiss() } label: {
                 Image(systemName: "chevron.down")
                     .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(YTM.text)
+                    .foregroundStyle(.white)
                     .frame(width: 44, height: 44)
             }
             .buttonStyle(.plain)
@@ -162,7 +101,7 @@ struct PlayerView: View {
                     .foregroundStyle(YTM.textDim)
                 Text("玄音台")
                     .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(YTM.text)
+                    .foregroundStyle(.white)
             }
 
             Spacer()
@@ -180,7 +119,7 @@ struct PlayerView: View {
             } label: {
                 Image(systemName: "ellipsis")
                     .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(YTM.text)
+                    .foregroundStyle(.white)
                     .frame(width: 44, height: 44)
             }
         }
@@ -190,10 +129,10 @@ struct PlayerView: View {
 
     private var titleBlock: some View {
         HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 4) {
                 Text(video?.title ?? "—")
                     .font(.system(size: 18, weight: .bold))
-                    .foregroundStyle(YTM.text)
+                    .foregroundStyle(.white)
                     .lineLimit(2)
                 Text(store.channel(video?.channelId ?? "")?.name ?? video?.uploader ?? "")
                     .font(.system(size: 13))
@@ -206,18 +145,20 @@ struct PlayerView: View {
                 Task { await api.toggleFavorite(id) }
             } label: {
                 Image(systemName: isFavorite ? "heart.fill" : "heart")
-                    .font(.system(size: 21, weight: .regular))
-                    .foregroundStyle(isFavorite ? YTM.violetBright : YTM.text)
+                    .font(.system(size: 21))
+                    .foregroundStyle(isFavorite ? YTM.violetBright : .white)
                     .frame(width: 44, height: 44)
             }
             .buttonStyle(.plain)
         }
+        .padding(.top, 16)
+        .padding(.bottom, 10)
     }
 
     // MARK: - Timeline
 
     private var timeline: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: 2) {
             Slider(
                 value: Binding(
                     get: { scrubbing ? scrubValue : (player.duration > 0 ? player.position / player.duration : 0) },
@@ -244,6 +185,7 @@ struct PlayerView: View {
             .font(.system(size: 11, weight: .medium, design: .rounded))
             .foregroundStyle(YTM.textDim)
         }
+        .padding(.bottom, 6)
     }
 
     // MARK: - Transport
@@ -254,35 +196,35 @@ struct PlayerView: View {
                 Image(systemName: "shuffle")
                     .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(player.isShuffled ? YTM.violetBright : YTM.textDim)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .frame(maxWidth: .infinity, minHeight: 56)
             }
             .buttonStyle(.plain)
 
             Button { player.previous() } label: {
                 Image(systemName: "backward.fill")
                     .font(.system(size: 25, weight: .semibold))
-                    .foregroundStyle(YTM.text)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, minHeight: 56)
             }
             .buttonStyle(.plain)
 
             Button { player.toggle() } label: {
                 ZStack {
-                    Circle().fill(YTM.violet).frame(width: 62, height: 62)
+                    Circle().fill(YTM.violet).frame(width: 64, height: 64)
                     Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
-                        .font(.system(size: 25, weight: .bold))
-                        .foregroundStyle(YTM.onAccent)
+                        .font(.system(size: 26, weight: .bold))
+                        .foregroundStyle(.white)
                         .offset(x: player.isPlaying ? 0 : 2)
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .buttonStyle(.plain)
+            .frame(maxWidth: .infinity, minHeight: 56)
 
             Button { player.next() } label: {
                 Image(systemName: "forward.fill")
                     .font(.system(size: 25, weight: .semibold))
-                    .foregroundStyle(YTM.text)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, minHeight: 56)
             }
             .buttonStyle(.plain)
 
@@ -292,7 +234,7 @@ struct PlayerView: View {
                 Image(systemName: player.repeatMode == .one ? "repeat.1" : "repeat")
                     .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(player.repeatMode == .off ? YTM.textDim : YTM.violetBright)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .frame(maxWidth: .infinity, minHeight: 56)
             }
             .buttonStyle(.plain)
         }
@@ -310,6 +252,7 @@ struct PlayerView: View {
                 Task { await api.toggleFavorite(id) }
             }
         }
+        .padding(.top, 4)
     }
 
     private func barButton(_ icon: String, active: Bool, action: @escaping () -> Void) -> some View {
@@ -317,9 +260,43 @@ struct PlayerView: View {
             Image(systemName: icon)
                 .font(.system(size: 17, weight: .medium))
                 .foregroundStyle(active ? YTM.violetBright : YTM.textDim)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .frame(maxWidth: .infinity, minHeight: 44)
         }
         .buttonStyle(.plain)
+    }
+
+    // MARK: - Unavailable banner
+
+    private func unavailableBanner(_ video: Video) -> some View {
+        VStack(spacing: 8) {
+            Label(L("player.noAudio"), systemImage: "exclamationmark.triangle.fill")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(YTM.violetBright)
+
+            Text(L("player.noAudioHint"))
+                .font(.system(size: 11))
+                .foregroundStyle(YTM.textDim)
+                .multilineTextAlignment(.center)
+
+            if let yt = video.youtubeURL {
+                Link(destination: yt) {
+                    HStack(spacing: 5) {
+                        Image(systemName: "play.rectangle.fill")
+                        Text(L("player.openInYouTube"))
+                    }
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 14)
+                    .frame(height: 30)
+                    .background(YTM.violet, in: Capsule())
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 10)
+        .padding(.horizontal, 12)
+        .background(YTM.surface.opacity(0.9), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .padding(.top, 10)
     }
 
     private func timeText(_ seconds: Double) -> String {

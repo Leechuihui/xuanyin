@@ -3,7 +3,7 @@ import SwiftUI
 /// Comment thread for a video, backed by /api/comments/<id>.
 struct CommentsSheet: View {
     let videoId: String
-    @EnvironmentObject private var api: APIClient
+    @ObservedObject private var api = APIClient.shared
     @Environment(\.dismiss) private var dismiss
     @State private var items: [CommentItem] = []
     @State private var draft = ""

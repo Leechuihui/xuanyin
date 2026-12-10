@@ -2,13 +2,12 @@ import SwiftUI
 
 /// Favourites / history / notifications, all driven by the live backend.
 struct FavoritesView: View {
-    @EnvironmentObject private var api: APIClient
-    @EnvironmentObject private var store: ContentStore
-    @EnvironmentObject private var player: PlayerEngine
+    @ObservedObject private var api = APIClient.shared
+    @ObservedObject private var store = ContentStore.shared
+    @ObservedObject private var player = PlayerEngine.shared
     @Environment(\.dismiss) private var dismiss
     @State private var ids: [String] = []
     @State private var loading = true
-    @State private var showPlayer = false
 
     private var videos: [Video] { ids.compactMap { store.video($0) } }
 
@@ -25,7 +24,7 @@ struct FavoritesView: View {
                             ForEach(videos) { v in
                                 Button {
                                     player.play(v, queue: videos)
-                                    showPlayer = true
+                                    PlayerPresenter.shared.present()
                                 } label: { VideoListRow(video: v) }
                                 .buttonStyle(.plain)
                             }
@@ -44,20 +43,18 @@ struct FavoritesView: View {
                 }
             }
             .task { ids = await api.favoriteIds(); loading = false }
-            .sheet(isPresented: $showPlayer) { PlayerView() }
-        }
+                    }
         .preferredColorScheme(.dark)
     }
 }
 
 struct HistoryView: View {
-    @EnvironmentObject private var api: APIClient
-    @EnvironmentObject private var store: ContentStore
-    @EnvironmentObject private var player: PlayerEngine
+    @ObservedObject private var api = APIClient.shared
+    @ObservedObject private var store = ContentStore.shared
+    @ObservedObject private var player = PlayerEngine.shared
     @Environment(\.dismiss) private var dismiss
     @State private var items: [HistoryItem] = []
     @State private var loading = true
-    @State private var showPlayer = false
 
     private var videos: [Video] { items.compactMap { store.video($0.videoId) } }
 
@@ -74,7 +71,7 @@ struct HistoryView: View {
                             ForEach(videos) { v in
                                 Button {
                                     player.play(v, queue: videos)
-                                    showPlayer = true
+                                    PlayerPresenter.shared.present()
                                 } label: { VideoListRow(video: v) }
                                 .buttonStyle(.plain)
                             }
@@ -104,14 +101,13 @@ struct HistoryView: View {
                 }
             }
             .task { items = await api.historyItems(); loading = false }
-            .sheet(isPresented: $showPlayer) { PlayerView() }
-        }
+                    }
         .preferredColorScheme(.dark)
     }
 }
 
 struct NotificationsView: View {
-    @EnvironmentObject private var api: APIClient
+    @ObservedObject private var api = APIClient.shared
     @Environment(\.dismiss) private var dismiss
     @State private var items: [NotificationItem] = []
     @State private var loading = true
@@ -177,11 +173,10 @@ struct NotificationsView: View {
 /// Channel page: banner, subscribe button, video list.
 struct ChannelDetailView: View {
     let channel: Channel
-    @EnvironmentObject private var store: ContentStore
-    @EnvironmentObject private var api: APIClient
-    @EnvironmentObject private var player: PlayerEngine
+    @ObservedObject private var store = ContentStore.shared
+    @ObservedObject private var api = APIClient.shared
+    @ObservedObject private var player = PlayerEngine.shared
     @Environment(\.dismiss) private var dismiss
-    @State private var showPlayer = false
 
     private var videos: [Video] { store.videos(byChannel: channel.id) }
     private var subscribed: Bool { api.subscriptions.contains(channel.id) }
@@ -232,7 +227,7 @@ struct ChannelDetailView: View {
                     ForEach(videos) { v in
                         Button {
                             player.play(v, queue: videos)
-                            showPlayer = true
+                            PlayerPresenter.shared.present()
                         } label: { VideoListRow(video: v) }
                         .buttonStyle(.plain)
                     }
@@ -245,8 +240,7 @@ struct ChannelDetailView: View {
                     Button(L("common.done")) { dismiss() }.foregroundStyle(YTM.text)
                 }
             }
-            .sheet(isPresented: $showPlayer) { PlayerView() }
-        }
+                    }
         .preferredColorScheme(.dark)
     }
 }
@@ -254,10 +248,9 @@ struct ChannelDetailView: View {
 /// Playlist page with a play-all header.
 struct PlaylistDetailView: View {
     let playlist: Playlist
-    @EnvironmentObject private var store: ContentStore
-    @EnvironmentObject private var player: PlayerEngine
+    @ObservedObject private var store = ContentStore.shared
+    @ObservedObject private var player = PlayerEngine.shared
     @Environment(\.dismiss) private var dismiss
-    @State private var showPlayer = false
 
     private var videos: [Video] { store.playlistVideos(playlist) }
 
@@ -279,7 +272,7 @@ struct PlaylistDetailView: View {
                         Button {
                             if let first = videos.first {
                                 player.play(first, queue: videos)
-                                showPlayer = true
+                                PlayerPresenter.shared.present()
                             }
                         } label: {
                             HStack(spacing: 6) {
@@ -301,7 +294,7 @@ struct PlaylistDetailView: View {
                     ForEach(videos) { v in
                         Button {
                             player.play(v, queue: videos)
-                            showPlayer = true
+                            PlayerPresenter.shared.present()
                         } label: { VideoListRow(video: v) }
                         .buttonStyle(.plain)
                     }
@@ -314,8 +307,7 @@ struct PlaylistDetailView: View {
                     Button(L("common.done")) { dismiss() }.foregroundStyle(YTM.text)
                 }
             }
-            .sheet(isPresented: $showPlayer) { PlayerView() }
-        }
+                    }
         .preferredColorScheme(.dark)
     }
 
