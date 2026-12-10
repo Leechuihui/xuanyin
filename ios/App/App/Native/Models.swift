@@ -63,9 +63,16 @@ struct Playlist: Codable, Identifiable, Hashable {
 // MARK: - Helpers
 
 extension Video {
-    /// No bundled media in the open-source build: every track links out to its
-    /// public YouTube source instead of streaming from a private host.
-    var streamURL: URL? { nil }
+    /// Stream URL built from the media server configured in Settings.
+    /// Returns nil until the user supplies a base URL.
+    var streamURL: URL? {
+        guard file != nil else { return nil }
+        let base = MediaConfig.base
+        guard !base.isEmpty else { return nil }
+        var c = URLComponents(string: "\(base)/media/r2/\(id).mp4")
+        c?.queryItems = [URLQueryItem(name: "v", value: "2")]
+        return c?.url
+    }
 
     /// Public YouTube page for this track.
     var youtubeURL: URL? {

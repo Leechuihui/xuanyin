@@ -18,12 +18,15 @@ struct SettingsView: View {
     @State private var confirmClearHistory = false
     @State private var confirmLogout = false
     @State private var cacheSize = "—"
+    @State private var mediaBase = MediaConfig.base
+    @State private var mediaSaved = false
 
     var body: some View {
         NavigationStack {
             List {
                 playbackSection
                 audioSection
+                mediaSection
                 appearanceSection
                 languageSection
                 storageSection
@@ -112,6 +115,56 @@ struct SettingsView: View {
             Text(L("settings.audio"))
         }
         .tint(YTM.violet)
+    }
+
+    private var mediaSection: some View {
+        Section {
+            VStack(alignment: .leading, spacing: 8) {
+                TextField("https://media.example.com", text: $mediaBase)
+                    .font(.system(size: 14))
+                    .foregroundStyle(YTM.text)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .keyboardType(.URL)
+                    .onSubmit(saveMediaBase)
+
+                HStack(spacing: 10) {
+                    Button(action: saveMediaBase) {
+                        Text(L("settings.mediaSave"))
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(YTM.onAccent)
+                            .padding(.horizontal, 16)
+                            .frame(height: 32)
+                            .background(YTM.violet, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+
+                    if mediaSaved {
+                        Label(L("settings.mediaSaved"), systemImage: "checkmark.circle.fill")
+                            .font(.system(size: 12))
+                            .foregroundStyle(YTM.violetBright)
+                    }
+
+                    Spacer(minLength: 0)
+                }
+            }
+            .padding(.vertical, 4)
+        } header: {
+            Text(L("settings.media"))
+        } footer: {
+            Text(L("settings.mediaHint"))
+                .font(.system(size: 11))
+        }
+    }
+
+    private func saveMediaBase() {
+        MediaConfig.setBase(mediaBase)
+        mediaBase = MediaConfig.base
+        mediaSaved = true
+        Task {
+            try? await Task.sleep(nanoseconds: 1_800_000_000)
+            mediaSaved = false
+        }
     }
 
     private var appearanceSection: some View {

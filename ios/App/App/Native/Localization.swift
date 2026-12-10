@@ -89,6 +89,10 @@ extension Localizer {
     ]
 
     static let zh: [String: String] = [
+        "settings.media": "媒体服务器",
+        "settings.mediaSave": "保存",
+        "settings.mediaSaved": "已保存",
+        "settings.mediaHint": "填入你自己的媒体服务器地址后即可播放。地址仅保存在本机。",
         "auth.badPassword": "密码不正确",
         "auth.shortUsername": "用户名至少 3 个字符",
         "auth.shortPassword": "密码至少 8 个字符",
@@ -242,6 +246,10 @@ extension Localizer {
     ]
 
     static let en: [String: String] = [
+        "settings.media": "Media server",
+        "settings.mediaSave": "Save",
+        "settings.mediaSaved": "Saved",
+        "settings.mediaHint": "Enter your own media server base URL to enable playback. Stored on this device only.",
         "auth.badPassword": "Incorrect password",
         "auth.shortUsername": "Username must be at least 3 characters",
         "auth.shortPassword": "Password must be at least 8 characters",
@@ -395,6 +403,10 @@ extension Localizer {
     ]
 
     static let es: [String: String] = [
+        "settings.media": "Servidor multimedia",
+        "settings.mediaSave": "Guardar",
+        "settings.mediaSaved": "Guardado",
+        "settings.mediaHint": "Introduce la URL de tu servidor multimedia para reproducir. Solo se guarda en este dispositivo.",
         "auth.badPassword": "Contraseña incorrecta",
         "auth.shortUsername": "El usuario debe tener al menos 3 caracteres",
         "auth.shortPassword": "La contraseña debe tener al menos 8 caracteres",
@@ -548,6 +560,10 @@ extension Localizer {
     ]
 
     static let ru: [String: String] = [
+        "settings.media": "Медиасервер",
+        "settings.mediaSave": "Сохранить",
+        "settings.mediaSaved": "Сохранено",
+        "settings.mediaHint": "Укажите адрес своего медиасервера для воспроизведения. Хранится только на этом устройстве.",
         "auth.badPassword": "Неверный пароль",
         "auth.shortUsername": "Имя пользователя — не менее 3 символов",
         "auth.shortPassword": "Пароль — не менее 8 символов",
@@ -701,6 +717,10 @@ extension Localizer {
     ]
 
     static let ja: [String: String] = [
+        "settings.media": "メディアサーバー",
+        "settings.mediaSave": "保存",
+        "settings.mediaSaved": "保存しました",
+        "settings.mediaHint": "再生するには自分のメディアサーバーの URL を入力してください。この端末にのみ保存されます。",
         "auth.badPassword": "パスワードが正しくありません",
         "auth.shortUsername": "ユーザー名は3文字以上にしてください",
         "auth.shortPassword": "パスワードは8文字以上にしてください",
@@ -854,6 +874,10 @@ extension Localizer {
     ]
 
     static let fr: [String: String] = [
+        "settings.media": "Serveur multimédia",
+        "settings.mediaSave": "Enregistrer",
+        "settings.mediaSaved": "Enregistré",
+        "settings.mediaHint": "Saisissez l URL de votre serveur multimédia pour activer la lecture. Stockée uniquement sur cet appareil.",
         "auth.badPassword": "Mot de passe incorrect",
         "auth.shortUsername": "Le nom doit contenir au moins 3 caractères",
         "auth.shortPassword": "Le mot de passe doit contenir au moins 8 caractères",

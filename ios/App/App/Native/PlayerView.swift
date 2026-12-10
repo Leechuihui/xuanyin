@@ -23,30 +23,26 @@ struct PlayerView: View {
     }
 
     var body: some View {
-        GeometryReader { geo in
-            // Fixed rows: top 44 + title 64 + timeline 44 + transport 68
-            // + action 48 + paddings 24 = 292. The stage gets the remainder.
-            let fixed: CGFloat = 292
-            let stageW = max(120, geo.size.width - 40)
-            let stageH = max(80, min(geo.size.height - fixed, stageW * 9 / 16))
+        ZStack {
+            background
+            VStack(spacing: 0) {
+                topBar
+                    .frame(height: 44)
 
-            ZStack {
-                background
-                VStack(spacing: 0) {
-                    topBar.frame(height: 44)
-                    stage
-                        .frame(width: stageW, height: stageH)
-                        .clipped()
-                    titleBlock.frame(height: 64)
-                    timeline.frame(height: 44)
-                    transport.frame(height: 68)
-                    actionBar.frame(height: 48)
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 4)
-                .padding(.bottom, 8)
-                .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
+                // The stage absorbs all leftover height, so there is never a
+                // dead gap between the artwork and the controls.
+                stage
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .clipped()
+
+                titleBlock
+                timeline
+                transport
+                actionBar
             }
+            .padding(.horizontal, 20)
+            .padding(.top, 4)
+            .padding(.bottom, 8)
         }
         .background(YTM.bg)
         .presentationDetents([.large])
@@ -75,8 +71,10 @@ struct PlayerView: View {
                 ProgressView().tint(YTM.textFaint)
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         .shadow(color: .black.opacity(0.55), radius: 22, y: 10)
+        .padding(.vertical, 8)
     }
 
     private var background: some View {

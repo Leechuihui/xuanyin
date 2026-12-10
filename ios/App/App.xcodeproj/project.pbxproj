@@ -24,6 +24,7 @@
 		50D05FD85EC58DCF7254E803 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7296F33E02FFBAD584A793E8 /* Foundation.framework */; };
 		5495CEF6F14F1F48C1998DE3 /* CollectionViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C330BCC8E24CFDD1BD901E4 /* CollectionViews.swift */; };
 		578D99F63723A1FE7BCCD106 /* CommentsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0CBF52611412D18F33B1DBB /* CommentsSheet.swift */; };
+		609E34705185EE1F1E4838A9 /* MediaConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F18562A6ECD6DF54008508E8 /* MediaConfig.swift */; };
 		63334BF93F0C0CF66A4F26A3 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FB1FFA0F69233D203F9EEC7 /* HomeView.swift */; };
 		64096F24C0E6648D13E1C46D /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2727DC49099A4930DEAC56 /* PlayerView.swift */; };
 		6EEB63C7617E8EDFE710F89B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BC8123930F383BE8B88573D /* SettingsView.swift */; };
@@ -107,6 +108,7 @@
 		C0CBF52611412D18F33B1DBB /* CommentsSheet.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CommentsSheet.swift; sourceTree = "<group>"; };
 		DCE9B55E557E72A7DBCF2B0B /* XuanYinApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = XuanYinApp.swift; sourceTree = "<group>"; };
 		EB8EF028AAD62AE4DE9E3E11 /* VideoSurface.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VideoSurface.swift; sourceTree = "<group>"; };
+		F18562A6ECD6DF54008508E8 /* MediaConfig.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MediaConfig.swift; sourceTree = "<group>"; };
 		F6E2B074BCE3EF77F960B784 /* PlayerLiveActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlayerLiveActivity.swift; sourceTree = "<group>"; };
 		FC68EB0AF532CFC21C3344DD /* Pods-App.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-App.debug.xcconfig"; path = "Pods/Target Support Files/Pods-App/Pods-App.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -221,6 +223,7 @@
 				BDD9D2DC3C41866C08811298 /* LyricsSheet.swift */,
 				2BC8123930F383BE8B88573D /* SettingsView.swift */,
 				0D6EB047309E566759AC4C1C /* Localization.swift */,
+				F18562A6ECD6DF54008508E8 /* MediaConfig.swift */,
 			);
 			name = Native;
 			path = Native;
@@ -409,6 +412,7 @@
 				C3420DCF1F0AAC3F7A3462BB /* LyricsSheet.swift in Sources */,
 				6EEB63C7617E8EDFE710F89B /* SettingsView.swift in Sources */,
 				0A4864E7F417609D2C2BFB1D /* Localization.swift in Sources */,
+				609E34705185EE1F1E4838A9 /* MediaConfig.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
