@@ -17,6 +17,7 @@ class MainActivity : ComponentActivity() {
         Assets.init(this)
         MediaConfig.init(this)
         Localizer.init(this)
+        Membership.init(this)
         PlayerEngine.init(this)
 
         enableEdgeToEdge()

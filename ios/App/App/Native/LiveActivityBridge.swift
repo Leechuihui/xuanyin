@@ -21,7 +21,7 @@ final class LiveActivityBridge {
         }
 
         let progress = duration > 0 ? max(0, min(1, position / duration)) : 0
-        let signature = "\(video.id)|\(isPlaying)|\(Int(progress * 100))"
+        let signature = "\(video.id)|\(isPlaying)|\(Int(progress * 100))|\(Membership.shared.isActive)"
         guard signature != lastSignature else { return }
         lastSignature = signature
 
@@ -30,7 +30,9 @@ final class LiveActivityBridge {
             artist: channelName,
             isPlaying: isPlaying,
             progress: progress,
-            duration: duration
+            duration: duration,
+            artwork: video.thumbURL?.absoluteString ?? "",
+            isPremium: Membership.shared.isActive
         )
 
         if let activity {

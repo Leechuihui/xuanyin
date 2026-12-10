@@ -12,6 +12,7 @@ private enum XY {
     /// #B798B1 — highlight / glow.
     static let violetGlow = Color(red: 183/255, green: 152/255, blue: 177/255)
     static let ink = Color(red: 0.02, green: 0.01, blue: 0.02)
+    static let gold = Color(red: 0.85, green: 0.72, blue: 0.42)
 }
 
 // MARK: - Widget
@@ -24,126 +25,199 @@ struct PlayerLiveActivity: Widget {
                 .activitySystemActionForegroundColor(XY.violetGlow)
         } dynamicIsland: { context in
             DynamicIsland {
+                // Leading: album art with a violet ring.
                 DynamicIslandExpandedRegion(.leading) {
-                    BaguaSeal(isPlaying: context.state.isPlaying, size: 34)
-                        .padding(.leading, 2)
+                    Artwork(url: context.state.artwork, size: 52, isPlaying: context.state.isPlaying)
+                        .padding(.leading, 4)
+                        .padding(.top, 2)
                 }
+
+                // Center: title, artist and premium badge.
                 DynamicIslandExpandedRegion(.center) {
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: 3) {
                         Text(context.state.title)
-                            .font(.caption).bold()
+                            .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(.white)
                             .lineLimit(1)
-                        Text(context.state.artist)
-                            .font(.caption2)
-                            .foregroundStyle(XY.violetGlow.opacity(0.75))
-                            .lineLimit(1)
+
+                        HStack(spacing: 5) {
+                            Text(context.state.artist)
+                                .font(.system(size: 11))
+                                .foregroundStyle(XY.violetGlow.opacity(0.85))
+                                .lineLimit(1)
+
+                            if context.state.isPremium {
+                                PremiumBadge()
+                            }
+                        }
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
+
+                // Trailing: transport controls.
                 DynamicIslandExpandedRegion(.trailing) {
-                    HStack(spacing: 10) {
+                    HStack(spacing: 14) {
                         Image(systemName: "backward.fill")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(.white.opacity(0.85))
-                        Image(systemName: context.state.isPlaying ? "pause.fill" : "play.fill")
-                            .font(.system(size: 17, weight: .bold))
-                            .foregroundStyle(XY.violetGlow)
-                            .shadow(color: XY.violet.opacity(0.9), radius: 6)
+
+                        ZStack {
+                            Circle()
+                                .fill(XY.violet)
+                                .frame(width: 34, height: 34)
+                                .shadow(color: XY.violet.opacity(0.8), radius: 8)
+                            Image(systemName: context.state.isPlaying ? "pause.fill" : "play.fill")
+                                .font(.system(size: 15, weight: .bold))
+                                .foregroundStyle(.white)
+                                .offset(x: context.state.isPlaying ? 0 : 1)
+                        }
+
                         Image(systemName: "forward.fill")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(.white.opacity(0.85))
                     }
-                    .padding(.trailing, 2)
+                    .padding(.trailing, 4)
                 }
+
+                // Bottom: progress bar with elapsed / remaining.
                 DynamicIslandExpandedRegion(.bottom) {
-                    VStack(spacing: 6) {
+                    VStack(spacing: 5) {
                         ProgressBar(progress: context.state.progress)
                         HStack {
-                            Text(timeText(context.state.progress, context.state.duration))
+                            Text(elapsedText(context.state))
                                 .font(.system(size: 10, weight: .medium, design: .monospaced))
-                                .foregroundStyle(.white.opacity(0.5))
+                                .foregroundStyle(.white.opacity(0.55))
                             Spacer(minLength: 0)
-                            Text(durationText(context.state.duration))
+                            Text(remainingText(context.state))
                                 .font(.system(size: 10, weight: .medium, design: .monospaced))
-                                .foregroundStyle(.white.opacity(0.5))
+                                .foregroundStyle(.white.opacity(0.55))
                         }
                     }
                     .padding(.horizontal, 4)
+                    .padding(.bottom, 2)
                 }
             } compactLeading: {
-                BaguaSeal(isPlaying: context.state.isPlaying, size: 20)
+                // Compact: small artwork with a live ring.
+                Artwork(url: context.state.artwork, size: 22, isPlaying: context.state.isPlaying)
             } compactTrailing: {
                 Waveform(isPlaying: context.state.isPlaying, bars: 4)
-                    .frame(width: 26, height: 16)
+                    .frame(width: 28, height: 16)
             } minimal: {
-                BaguaSeal(isPlaying: context.state.isPlaying, size: 18)
+                // Minimal: just the seal, tinted by playback state.
+                ZStack {
+                    Circle()
+                        .fill(XY.violet.opacity(context.state.isPlaying ? 0.9 : 0.4))
+                        .frame(width: 20, height: 20)
+                    Image(systemName: context.state.isPlaying ? "waveform" : "pause.fill")
+                        .font(.system(size: 9, weight: .bold))
+                        .foregroundStyle(.white)
+                }
             }
             .keylineTint(XY.violet)
         }
     }
 
-    private func timeText(_ progress: Double, _ duration: Double) -> String {
-        guard duration > 0 else { return "0:00" }
-        return format(duration * max(0, min(1, progress)))
+    private func elapsedText(_ state: PlayerActivityAttributes.ContentState) -> String {
+        guard state.duration > 0 else { return "0:00" }
+        return format(state.duration * max(0, min(1, state.progress)))
     }
 
-    private func durationText(_ duration: Double) -> String {
-        guard duration > 0 else { return "--:--" }
-        return format(duration)
+    private func remainingText(_ state: PlayerActivityAttributes.ContentState) -> String {
+        guard state.duration > 0 else { return "--:--" }
+        let left = state.duration * (1 - max(0, min(1, state.progress)))
+        return "-" + format(left)
     }
 
     private func format(_ seconds: Double) -> String {
         let total = Int(seconds.rounded())
-        return String(format: "%d:%02d", total / 60, total % 60)
+        let h = total / 3600
+        let m = (total % 3600) / 60
+        let s = total % 60
+        return h > 0
+            ? String(format: "%d:%02d:%02d", h, m, s)
+            : String(format: "%d:%02d", m, s)
     }
 }
 
-// MARK: - Bagua seal (rotating ring + trigram ticks)
+// MARK: - Artwork
 
-struct BaguaSeal: View {
+/// Album art with a violet ring that pulses while playing.
+struct Artwork: View {
+    var url: String
+    var size: CGFloat
     var isPlaying: Bool
-    var size: CGFloat = 24
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 20.0, paused: !isPlaying)) { timeline in
+        TimelineView(.animation(minimumInterval: 1.0 / 12.0, paused: !isPlaying)) { timeline in
             let t = timeline.date.timeIntervalSinceReferenceDate
-            let spin = isPlaying ? Angle.degrees(t.truncatingRemainder(dividingBy: 12) / 12 * 360) : .zero
-            let pulse = isPlaying ? 0.55 + 0.45 * abs(sin(t * 1.6)) : 0.35
+            let pulse = isPlaying ? 0.45 + 0.55 * abs(sin(t * 1.4)) : 0.3
 
             ZStack {
-                Circle()
-                    .strokeBorder(
-                        AngularGradient(
-                            colors: [XY.violet, XY.violetGlow, XY.violetDeep, XY.violet],
-                            center: .center
-                        ),
-                        lineWidth: max(1.2, size * 0.075)
-                    )
-                    .rotationEffect(spin)
-                    .shadow(color: XY.violet.opacity(pulse), radius: size * 0.28)
-
-                ForEach(0..<8, id: \.self) { i in
-                    Capsule()
-                        .fill(XY.violetGlow.opacity(0.55 + 0.35 * pulse))
-                        .frame(width: max(1, size * 0.055), height: size * 0.16)
-                        .offset(y: -size * 0.36)
-                        .rotationEffect(.degrees(Double(i) * 45))
+                if let link = URL(string: url), !url.isEmpty {
+                    AsyncImage(url: link) { phase in
+                        if let image = phase.image {
+                            image.resizable().scaledToFill()
+                        } else {
+                            placeholder
+                        }
+                    }
+                } else {
+                    placeholder
                 }
-
-                Circle()
-                    .fill(
-                        RadialGradient(
-                            colors: [XY.violetGlow, XY.violetDeep],
-                            center: .center,
-                            startRadius: 0,
-                            endRadius: size * 0.3
-                        )
-                    )
-                    .frame(width: size * 0.42, height: size * 0.42)
-                    .shadow(color: XY.violet.opacity(pulse), radius: size * 0.2)
             }
             .frame(width: size, height: size)
+            .clipShape(RoundedRectangle(cornerRadius: size * 0.24, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
+                    .strokeBorder(
+                        LinearGradient(
+                            colors: [XY.violetGlow, XY.violet],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ),
+                        lineWidth: max(1, size * 0.045)
+                    )
+                    .opacity(pulse)
+            )
+            .shadow(color: XY.violet.opacity(pulse * 0.8), radius: size * 0.18)
         }
+    }
+
+    private var placeholder: some View {
+        ZStack {
+            LinearGradient(
+                colors: [XY.violetDeep, XY.violet],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            Image(systemName: "music.note")
+                .font(.system(size: size * 0.4, weight: .semibold))
+                .foregroundStyle(.white.opacity(0.85))
+        }
+    }
+}
+
+// MARK: - Premium badge
+
+struct PremiumBadge: View {
+    var body: some View {
+        HStack(spacing: 2) {
+            Image(systemName: "crown.fill")
+                .font(.system(size: 7, weight: .bold))
+            Text("PRO")
+                .font(.system(size: 7, weight: .heavy))
+        }
+        .foregroundStyle(XY.ink)
+        .padding(.horizontal, 4)
+        .padding(.vertical, 1.5)
+        .background(
+            LinearGradient(
+                colors: [XY.gold, XY.violetGlow],
+                startPoint: .leading,
+                endPoint: .trailing
+            ),
+            in: Capsule()
+        )
     }
 }
 
@@ -211,19 +285,26 @@ struct LockScreenPlayer: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            BaguaSeal(isPlaying: context.state.isPlaying, size: 46)
+            Artwork(url: context.state.artwork, size: 56, isPlaying: context.state.isPlaying)
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(context.state.title)
-                    .font(.subheadline).bold()
+                    .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(.white)
                     .lineLimit(1)
-                Text(context.state.artist)
-                    .font(.caption)
-                    .foregroundStyle(XY.violetGlow.opacity(0.8))
-                    .lineLimit(1)
+
+                HStack(spacing: 5) {
+                    Text(context.state.artist)
+                        .font(.system(size: 12))
+                        .foregroundStyle(XY.violetGlow.opacity(0.85))
+                        .lineLimit(1)
+                    if context.state.isPremium {
+                        PremiumBadge()
+                    }
+                }
+
                 ProgressBar(progress: context.state.progress)
-                    .padding(.top, 4)
+                    .padding(.top, 3)
             }
 
             Spacer(minLength: 0)
@@ -232,10 +313,18 @@ struct LockScreenPlayer: View {
                 Image(systemName: "backward.fill")
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(.white.opacity(0.8))
-                Image(systemName: context.state.isPlaying ? "pause.fill" : "play.fill")
-                    .font(.system(size: 20, weight: .bold))
-                    .foregroundStyle(XY.violetGlow)
-                    .shadow(color: XY.violet.opacity(0.9), radius: 8)
+
+                ZStack {
+                    Circle()
+                        .fill(XY.violet)
+                        .frame(width: 38, height: 38)
+                        .shadow(color: XY.violet.opacity(0.8), radius: 8)
+                    Image(systemName: context.state.isPlaying ? "pause.fill" : "play.fill")
+                        .font(.system(size: 17, weight: .bold))
+                        .foregroundStyle(.white)
+                        .offset(x: context.state.isPlaying ? 0 : 1)
+                }
+
                 Image(systemName: "forward.fill")
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(.white.opacity(0.8))

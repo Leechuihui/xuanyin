@@ -134,8 +134,10 @@ struct AuthSheet: View {
 /// Profile screen: account info, counts, sign out.
 struct AccountView: View {
     @ObservedObject private var api = APIClient.shared
+    @ObservedObject private var member = Membership.shared
     @Environment(\.dismiss) private var dismiss
     @State private var showAuth = false
+    @State private var showMembership = false
     @State private var confirmLogout = false
 
     var body: some View {
@@ -158,6 +160,37 @@ struct AccountView: View {
                             statCard(L("account.history"), "\(api.counts.history)")
                         }
                         .padding(.top, 6)
+
+                        Button { showMembership = true } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: "crown.fill")
+                                    .font(.system(size: 16))
+                                    .foregroundStyle(YTM.violetBright)
+                                    .frame(width: 24)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(L("settings.membership"))
+                                        .font(.system(size: 15, weight: .semibold))
+                                        .foregroundStyle(YTM.text)
+                                    Text(L(member.effectiveTier.titleKey))
+                                        .font(.system(size: 12))
+                                        .foregroundStyle(YTM.textDim)
+                                }
+                                Spacer(minLength: 0)
+                                Text(member.isActive ? L("member.active") : L("member.upgrade"))
+                                    .font(.system(size: 12, weight: .semibold))
+                                    .foregroundStyle(member.isActive ? YTM.violetBright : YTM.onAccent)
+                                    .padding(.horizontal, 12)
+                                    .frame(height: 26)
+                                    .background(
+                                        member.isActive ? YTM.chip : YTM.violet,
+                                        in: Capsule()
+                                    )
+                            }
+                            .padding(14)
+                            .background(YTM.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                        .padding(.top, 8)
 
                         VStack(spacing: 0) {
                             row(L("library.favorites"), "star")
@@ -213,6 +246,7 @@ struct AccountView: View {
                 }
             }
             .sheet(isPresented: $showAuth) { AuthSheet() }
+            .sheet(isPresented: $showMembership) { MembershipView() }
             .confirmationDialog(L("account.logoutConfirm"), isPresented: $confirmLogout, titleVisibility: .visible) {
                 Button(L("account.logout"), role: .destructive) {
                     Task { await api.logout(); dismiss() }

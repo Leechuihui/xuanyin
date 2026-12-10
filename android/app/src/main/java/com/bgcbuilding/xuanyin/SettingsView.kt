@@ -10,6 +10,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -33,6 +34,7 @@ fun SettingsView() {
     var background by remember { mutableStateOf(true) }
     var autoplay by remember { mutableStateOf(true) }
     var cellular by remember { mutableStateOf(false) }
+    var showMembership by remember { mutableStateOf(false) }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(YTM.bg),
@@ -139,6 +141,52 @@ fun SettingsView() {
             }
         }
 
+        // Membership
+        item {
+            SectionHeader(L("settings.membership"))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { showMembership = true }
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    Icons.Filled.Star, null,
+                    tint = YTM.violetBright,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(L("settings.membership"), color = YTM.text, fontSize = 15.sp)
+                    Text(
+                        L(Membership.effectiveTier.titleKey),
+                        color = YTM.textDim,
+                        fontSize = 12.sp
+                    )
+                }
+                if (Membership.isActive) {
+                    Text(
+                        L("member.active"),
+                        color = YTM.violetBright,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                } else {
+                    Text(
+                        L("member.upgrade"),
+                        color = YTM.onAccent,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(YTM.violet)
+                            .padding(horizontal = 12.dp, vertical = 6.dp)
+                    )
+                }
+            }
+        }
+
         // Playback
         item {
             SectionHeader(L("settings.playback"))
@@ -187,6 +235,10 @@ fun SettingsView() {
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
             )
         }
+    }
+
+    if (showMembership) {
+        MembershipView(onDismiss = { showMembership = false })
     }
 }
 

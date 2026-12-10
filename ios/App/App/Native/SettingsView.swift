@@ -6,6 +6,7 @@ struct SettingsView: View {
     @ObservedObject private var player = PlayerEngine.shared
     @ObservedObject private var api = APIClient.shared
     @ObservedObject private var localizer = Localizer.shared
+    @ObservedObject private var member = Membership.shared
 
     @AppStorage("xy.autoplay") private var autoplay = true
     @AppStorage("xy.backgroundAudio") private var backgroundAudio = true
@@ -15,6 +16,7 @@ struct SettingsView: View {
     @AppStorage("xy.sleepTimerMinutes") private var sleepTimerMinutes = 0
 
     @State private var showAuth = false
+    @State private var showMembership = false
     @State private var confirmClearHistory = false
     @State private var confirmLogout = false
     @State private var cacheSize = "—"
@@ -25,6 +27,7 @@ struct SettingsView: View {
         NavigationStack {
             List {
                 playbackSection
+                membershipSection
                 audioSection
                 mediaSection
                 appearanceSection
@@ -39,6 +42,7 @@ struct SettingsView: View {
             .navigationTitle(L("settings.title"))
             .navigationBarTitleDisplayMode(.large)
             .sheet(isPresented: $showAuth) { AuthSheet() }
+            .sheet(isPresented: $showMembership) { MembershipView() }
             .confirmationDialog(L("history.clearConfirm"), isPresented: $confirmClearHistory, titleVisibility: .visible) {
                 Button(L("common.clear"), role: .destructive) {
                     Task { await api.clearHistory() }
@@ -51,7 +55,13 @@ struct SettingsView: View {
                 }
                 Button(L("common.cancel"), role: .cancel) {}
             }
-            .task { cacheSize = Self.formattedCacheSize() }
+            .task {
+                cacheSize = Self.formattedCacheSize()
+                // Screenshot / UI-test hook: `-xyMembership` opens the sheet.
+                if ProcessInfo.processInfo.arguments.contains("-xyMembership") {
+                    showMembership = true
+                }
+            }
         }
         .preferredColorScheme(.dark)
     }
@@ -229,6 +239,44 @@ struct SettingsView: View {
             }
         } header: {
             Text(L("settings.storage"))
+        }
+    }
+
+    private var membershipSection: some View {
+        Section {
+            Button {
+                showMembership = true
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "crown.fill")
+                        .font(.system(size: 15))
+                        .foregroundStyle(YTM.violetBright)
+                        .frame(width: 24)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L("settings.membership"))
+                            .font(.system(size: 15))
+                            .foregroundStyle(YTM.text)
+                        Text(L(member.effectiveTier.titleKey))
+                            .font(.system(size: 12))
+                            .foregroundStyle(YTM.textDim)
+                    }
+                    Spacer(minLength: 0)
+                    if member.isActive {
+                        Text(L("member.active"))
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(YTM.violetBright)
+                    } else {
+                        Text(L("member.upgrade"))
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(YTM.onAccent)
+                            .padding(.horizontal, 12)
+                            .frame(height: 26)
+                            .background(YTM.violet, in: Capsule())
+                    }
+                }
+            }
+        } header: {
+            Text(L("settings.membership"))
         }
     }
 

@@ -161,16 +161,44 @@ object ContentStore {
     /** Tracks that can actually be streamed right now. */
     val playable: List<Video> get() = videos.filter { it.streamUrl != null }
 
+    /** Categories pinned to the bottom of the home feed, in this order. */
+    private val trailingCategories = listOf("taoism", "buddhism")
+
+    /**
+     * Orders a shelf so tracks with hosted audio come first, then the rest.
+     * Everything stays reachable; unplayable entries offer a YouTube link.
+     */
+    private fun shelfOrder(list: List<Video>): List<Video> =
+        list.sortedWith(
+            compareByDescending<Video> { it.streamUrl != null }
+                .thenByDescending { it.views }
+        )
+
     /** Home feed rows, YouTube Music style. */
     val homeRows: List<Pair<String, List<Video>>>
         get() {
             val rows = mutableListOf<Pair<String, List<Video>>>()
-            val pool = playable.ifEmpty { videos }
-            val featured = pool.filter { it.views > 200_000 }
+            // Prefer playable tracks at the top of each shelf, but keep the
+            // whole catalogue browsable so the library keeps growing.
+            val pool = videos
+            val featured = shelfOrder(pool.filter { it.views > 200_000 })
             if (featured.isNotEmpty()) rows += "为你推荐" to featured.take(12)
-            rows += "快速选择" to pool.take(12)
-            for (cat in categories) {
-                val list = pool.filter { it.category == cat.id }
+            rows += "快速选择" to shelfOrder(pool).take(12)
+
+            // Music first, then any other category, with 道教 / 佛教 last.
+            val ordered = categories.sortedWith { a, b ->
+                val ai = trailingCategories.indexOf(a.id)
+                val bi = trailingCategories.indexOf(b.id)
+                when {
+                    ai >= 0 && bi >= 0 -> ai.compareTo(bi)
+                    ai >= 0 -> 1
+                    bi >= 0 -> -1
+                    else -> 0
+                }
+            }
+
+            for (cat in ordered) {
+                val list = shelfOrder(pool.filter { it.category == cat.id })
                 if (list.isNotEmpty()) rows += cat.name to list.take(12)
             }
             return rows

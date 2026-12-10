@@ -10,6 +10,10 @@ struct PlayerActivityAttributes: ActivityAttributes {
         var isPlaying: Bool
         var progress: Double
         var duration: Double = 0
+        /// Absolute artwork URL, resolved by the app before starting the activity.
+        var artwork: String = ""
+        /// Membership badge shown next to the artist when the listener is premium.
+        var isPremium: Bool = false
     }
     var videoId: String
 }

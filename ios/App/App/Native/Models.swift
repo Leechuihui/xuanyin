@@ -138,15 +138,44 @@ final class ContentStore: ObservableObject {
     /// Tracks that can actually be streamed right now.
     var playable: [Video] { videos.filter { $0.streamURL != nil } }
 
+    /// Categories pinned to the bottom of the home feed, in this order.
+    /// Traditional-culture shelves sit below the mainstream music shelves.
+    static let trailingCategories = ["taoism", "buddhism"]
+
+    /// Orders a shelf so tracks with hosted audio come first, then the rest.
+    /// Everything stays reachable; unplayable entries offer a YouTube link.
+    private func shelfOrder(_ list: [Video]) -> [Video] {
+        list.sorted { a, b in
+            let ap = a.streamURL != nil, bp = b.streamURL != nil
+            if ap != bp { return ap }
+            return a.views > b.views
+        }
+    }
+
     var homeRows: [(String, [Video])] {
         var rows: [(String, [Video])] = []
-        // Only surface playable tracks so tapping a card always starts audio.
-        let pool = playable.isEmpty ? videos : playable
-        let featured = pool.filter { $0.views > 200_000 }
+        // Prefer playable tracks at the top of each shelf, but keep the whole
+        // catalogue browsable so the library keeps growing.
+        let pool = videos
+        let featured = shelfOrder(pool.filter { $0.views > 200_000 })
         if !featured.isEmpty { rows.append(("为你推荐", Array(featured.prefix(12)))) }
-        rows.append(("快速选择", Array(pool.prefix(12))))
-        for cat in categories {
-            let list = pool.filter { $0.category == cat.id }
+        rows.append(("快速选择", Array(shelfOrder(pool).prefix(12))))
+
+        // Music first, then any other category, with 道教 / 佛教 last.
+        let ordered = categories.sorted { a, b in
+            let ai = Self.trailingCategories.firstIndex(of: a.id) ?? -1
+            let bi = Self.trailingCategories.firstIndex(of: b.id) ?? -1
+            if ai >= 0 || bi >= 0 {
+                // Anything pinned sorts after everything unpinned.
+                if ai < 0 { return true }
+                if bi < 0 { return false }
+                return ai < bi
+            }
+            return false
+        }
+
+        for cat in ordered {
+            let list = shelfOrder(pool.filter { $0.category == cat.id })
             if !list.isEmpty { rows.append((cat.name, Array(list.prefix(12)))) }
         }
         return rows

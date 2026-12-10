@@ -17,6 +17,7 @@ class PlaybackService : MediaSessionService() {
         Assets.init(this)
         MediaConfig.init(this)
         Localizer.init(this)
+        Membership.init(this)
         PlayerEngine.init(this)
 
         val player = PlayerEngine.exoPlayer() ?: return
