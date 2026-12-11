@@ -34,8 +34,14 @@ final class PlayerEngine: ObservableObject {
     /// True when the current item is a real video file (not synthesised audio).
     var isVideo: Bool { current?.file != nil }
 
-    /// True when the current item can actually be streamed.
+    /// True when the current item can actually be streamed from our host.
     var canPlay: Bool { current?.streamURL != nil }
+
+    /// True when the current item is played through the YouTube embed.
+    var usesEmbed: Bool {
+        guard let current else { return false }
+        return current.streamURL == nil && !(current.sourceId?.isEmpty ?? true)
+    }
 
     private init() {
         configureSession()
@@ -86,10 +92,12 @@ final class PlayerEngine: ObservableObject {
         duration = Double(video.duration)
 
         guard let url = video.streamURL else {
-            // No hosted audio for this track: tell the UI so it can offer the
-            // public YouTube page instead of appearing to do nothing.
+            // No hosted file. If the track has a YouTube source the player
+            // screen renders the official embed instead, so this is not an
+            // error — only flag it when there is nothing to play at all.
+            player.pause()
             isPlaying = false
-            unavailable = video
+            unavailable = (video.sourceId?.isEmpty ?? true) ? video : nil
             updateNowPlaying()
             return
         }

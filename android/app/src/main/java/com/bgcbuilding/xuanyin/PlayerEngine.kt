@@ -45,6 +45,13 @@ object PlayerEngine {
     val isVideo: Boolean get() = current?.file != null
     val canPlay: Boolean get() = current?.streamUrl != null
 
+    /** True when the current item is played through the YouTube embed. */
+    val usesEmbed: Boolean
+        get() {
+            val cur = current ?: return false
+            return cur.streamUrl == null && !cur.sourceId.isNullOrEmpty()
+        }
+
     fun init(context: Context) {
         if (player != null) return
         val exo = ExoPlayer.Builder(context.applicationContext).build()
@@ -90,11 +97,12 @@ object PlayerEngine {
 
         val url = video.streamUrl
         if (url == null) {
-            // No hosted audio: tell the UI so it can offer the YouTube page
-            // instead of appearing to do nothing.
+            // No hosted file. If the track has a YouTube source the player
+            // screen renders the official embed instead, so this is not an
+            // error — only flag it when there is nothing to play at all.
             player?.stop()
             isPlaying = false
-            unavailable = video
+            unavailable = if (video.sourceId.isNullOrEmpty()) video else null
             return
         }
         unavailable = null

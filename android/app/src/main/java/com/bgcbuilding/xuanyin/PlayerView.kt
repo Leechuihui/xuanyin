@@ -45,11 +45,10 @@ fun PlayerView(onDismiss: () -> Unit) {
 
             Spacer(Modifier.weight(0.6f))
 
-            Thumb(
-                video?.thumbUrl,
-                modifier = Modifier.size(art).align(Alignment.CenterHorizontally),
-                corner = 14.dp,
-                aspect = 1f
+            PlayerStage(
+                video = video,
+                size = art,
+                modifier = Modifier.align(Alignment.CenterHorizontally)
             )
 
             Spacer(Modifier.weight(0.6f))
@@ -68,6 +67,49 @@ fun PlayerView(onDismiss: () -> Unit) {
 
     if (showQueue) QueueSheet(onDismiss = { showQueue = false })
     if (showLyrics) LyricsSheet(video, onDismiss = { showLyrics = false })
+}
+
+/**
+ * Shows the video surface for hosted files, the official YouTube embed for
+ * indexed tracks, and the artwork as a fallback.
+ */
+@Composable
+private fun PlayerStage(
+    video: Video?,
+    size: androidx.compose.ui.unit.Dp,
+    modifier: Modifier = Modifier
+) {
+    val sourceId = video?.sourceId
+    val hasFile = video?.file != null
+
+    when {
+        hasFile && PlayerEngine.canPlay -> {
+            // Hosted file: the ExoPlayer surface is rendered by the system
+            // player; show the artwork as the visual anchor.
+            Thumb(
+                video?.thumbUrl,
+                modifier = modifier.size(size),
+                corner = 14.dp,
+                aspect = 1f
+            )
+        }
+        !sourceId.isNullOrEmpty() -> {
+            YouTubeEmbedView(
+                sourceId = sourceId,
+                modifier = modifier
+                    .size(size)
+                    .clip(RoundedCornerShape(14.dp))
+            )
+        }
+        else -> {
+            Thumb(
+                video?.thumbUrl,
+                modifier = modifier.size(size),
+                corner = 14.dp,
+                aspect = 1f
+            )
+        }
+    }
 }
 
 @Composable

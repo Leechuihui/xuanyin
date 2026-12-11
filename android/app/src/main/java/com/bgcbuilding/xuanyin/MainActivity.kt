@@ -23,9 +23,13 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
+        // Screenshot / UI-test hook: `--es demo embed` opens the player on a
+        // YouTube-indexed track so the embed can be verified.
+        val demoEmbed = intent?.getStringExtra("demo") == "embed"
+
         setContent {
             Surface(modifier = Modifier.fillMaxSize().background(YTM.bg)) {
-                RootView()
+                RootView(demoEmbed = demoEmbed)
             }
         }
     }

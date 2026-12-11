@@ -16,12 +16,24 @@ struct XuanYinApp: View {
             || ProcessInfo.processInfo.arguments.contains("-xyDemoPlayer")
     }
 
+    /// Opens the player on a YouTube-indexed track so the embed can be checked.
+    private var isDemoEmbed: Bool {
+        ProcessInfo.processInfo.arguments.contains("-xyDemoEmbed")
+    }
+
     var body: some View {
         RootView()
             .preferredColorScheme(.dark)
             .tint(YTM.violet)
             .task {
-                if isDemoPlayer,
+                if isDemoEmbed,
+                   let v = ContentStore.shared.videos.first(where: {
+                       $0.file == nil && !($0.sourceId?.isEmpty ?? true)
+                   }) {
+                    PlayerEngine.shared.play(v, queue: [v])
+                    try? await Task.sleep(nanoseconds: 900_000_000)
+                    presenter.present()
+                } else if isDemoPlayer,
                    let v = ContentStore.shared.videos.first(where: { $0.file != nil }) {
                     PlayerEngine.shared.play(v, queue: Array(ContentStore.shared.videos.prefix(6)))
                     try? await Task.sleep(nanoseconds: 900_000_000)

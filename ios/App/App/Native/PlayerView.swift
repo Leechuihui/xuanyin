@@ -36,7 +36,7 @@ struct PlayerView: View {
 
                     Spacer(minLength: 8)
 
-                    artwork(size: art)
+                    stage(size: art)
 
                     Spacer(minLength: 8)
 
@@ -59,6 +59,28 @@ struct PlayerView: View {
         .sheet(isPresented: $showQueue) { QueueSheet() }
         .sheet(isPresented: $showLyrics) {
             if let v = video { LyricsSheet(video: v) }
+        }
+    }
+
+    // MARK: - Stage
+
+    /// Shows the video surface for hosted files, the official YouTube embed
+    /// for indexed tracks, and the artwork as a fallback.
+    @ViewBuilder
+    private func stage(size: CGFloat) -> some View {
+        if let v = video, v.file != nil, player.canPlay {
+            VideoSurface(player: player.player)
+                .frame(width: size, height: size)
+                .background(Color.black)
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .shadow(color: .black.opacity(0.5), radius: 20, y: 8)
+        } else if let sourceId = video?.sourceId, !sourceId.isEmpty {
+            YouTubeEmbedView(sourceId: sourceId, autoplay: true)
+                .frame(width: size, height: size)
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .shadow(color: .black.opacity(0.5), radius: 20, y: 8)
+        } else {
+            artwork(size: size)
         }
     }
 

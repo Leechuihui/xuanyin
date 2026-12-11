@@ -27,11 +27,21 @@ enum class Tab(val titleKey: String, val icon: androidx.compose.ui.graphics.vect
 }
 
 @Composable
-fun RootView() {
+fun RootView(demoEmbed: Boolean = false) {
     var tab by remember { mutableStateOf(Tab.HOME) }
     var playerOpen by remember { mutableStateOf(false) }
 
     val openPlayer = { playerOpen = true }
+
+    // Screenshot / UI-test hook: open the player on a YouTube-indexed track.
+    LaunchedEffect(demoEmbed) {
+        if (!demoEmbed) return@LaunchedEffect
+        val v = ContentStore.videos.firstOrNull {
+            it.file == null && !it.sourceId.isNullOrEmpty()
+        } ?: return@LaunchedEffect
+        PlayerEngine.play(v, listOf(v))
+        playerOpen = true
+    }
 
     Box(Modifier.fillMaxSize().background(YTM.bg)) {
         Column(Modifier.fillMaxSize()) {
