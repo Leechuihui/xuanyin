@@ -179,12 +179,14 @@ ios/App/App/Native/
 
 `content.json` 内置 105 条曲目、13 个频道、16 个播放列表。每条记录链接到其公开的 YouTube 来源，应用本身不打包或再分发任何媒体文件。
 
-### 许可
+### 许可 / License
 
-源代码以 MIT 许可发布。内容元数据与封面版权归各自所有者所有。
+源代码以 MIT 许可发布，**作者与版权归 Leechuihui 一人所有**（原创作品，非 fork）。内容元数据与封面版权归各自所有者所有。
+
+Source code is released under the MIT License. **Sole author & copyright: Leechuihui** — this is an original work, not a fork. Content metadata and artwork remain with their respective owners.
 
 ---
 
 ## Author
 
-**Leechuihui** — [github.com/Leechuihui](https://github.com/Leechuihui)
+**Leechuihui** — sole author / 唯一作者 · [github.com/Leechuihui](https://github.com/Leechuihui) · [github.com/Leechuihui/xuanyin](https://github.com/Leechuihui/xuanyin)

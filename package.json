@@ -2,7 +2,13 @@
   "name": "xuanyin-app",
   "version": "1.0.0",
   "private": true,
-  "description": "玄音台 XUANYIN mobile app",
+  "description": "玄音台 XUANYIN — original native music & culture app by Leechuihui",
+  "author": "Leechuihui <https://github.com/Leechuihui>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Leechuihui/xuanyin.git"
+  },
   "dependencies": {
     "@capacitor/android": "^7.6.11",
     "@capacitor/app": "^7.1.2",
